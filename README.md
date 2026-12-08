@@ -31,7 +31,7 @@
 
 Appen blir publisert via **GitHub Pages** og kan installerast direkte på startskjermen utan adressefelt og faner:
 
-1. Opne GitHub Pages-lenkja di i **Chrome** (Android) eller **Safari** (iOS).
+1. Opne GitHub Pages-lenkja https://prelom12.github.io/DopeVault/ i **Chrome** (Android) eller **Safari** (iOS).
 2. **Android (Chrome):** Trykk på menyen (`⋮`) → **Installer app** eller **Legg til på startskjermen**.
 3. **iPhone (Safari):** Trykk på **Del**-ikonet → **Legg til på Hjem-skjerm**.
 
