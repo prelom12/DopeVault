@@ -1,7 +1,7 @@
 <!DOCTYPE html>
-<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DopeVault"><link rel="manifest" href="./manifest.json"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23050b14%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2720%27%20fill%3D%27none%27%20stroke%3D%27%2338e8ff%27%20stroke-width%3D%274%27%2F%3E%3C/svg%3E"><title>DopeVault Cockpit</title>
+<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DopeVault"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23050b14%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2720%27%20fill%3D%27none%27%20stroke%3D%27%2338e8ff%27%20stroke-width%3D%274%27%2F%3E%3C/svg%3E"><title>DopeVault Cockpit</title>
 <style>
-:root{--bg:#050b14;--ln:#16304a;--ac:#38e8ff;--ok:#46f08a;--ink:#e8f6ff;--mu:#7b9bb5;color-scheme:dark}
+:root{--bg:#050b14;--ln:#16304a;--ac:#38e8ff;--ok:#46f08a;--wn:#ffc247;--er:#ff6b5b;--ink:#e8f6ff;--mu:#7b9bb5;color-scheme:dark}html,body{overscroll-behavior-y:contain}button{touch-action:manipulation}
 *{box-sizing:border-box}
 body{margin:0;background:radial-gradient(120% 50% at 50% -8%,#0f2e4a,var(--bg) 62%) fixed;color:var(--ink);font:15px/1.4 system-ui,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
 main{max-width:560px;margin:0 auto;padding:12px 14px 70px}
@@ -32,12 +32,23 @@ summary{cursor:pointer;color:var(--ac);font-weight:600}
 @media (prefers-reduced-motion:reduce){.sh{transition:none}}
 .fo{display:none}body.fm .fo{display:grid}body.fm .nf,body.fm #imp,body.fm #tb{display:none}body.fm .t b{font-size:3.2rem}body.fm button{padding:16px}
 .chip{min-width:38px;padding:6px 8px;border-radius:999px}.chip.sel{outline:2px solid var(--ac)}.chip.m{color:var(--mu);display:inline-block;text-align:center;border:1px solid var(--ln)}.sc{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0}.g{border-left:3px solid var(--ln);padding-left:10px;margin:10px 0}.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.tabs .on{border-color:var(--ac);color:var(--ac)}body.fm .tabs{display:none}
+
+.act{border-left:3px solid var(--ac)}.an{font-size:1.15rem;line-height:1.25;margin:2px 0 8px}.an b{color:var(--ink)}.an span{color:var(--mu)}
+.bd{display:inline-block;font-size:.78rem;padding:3px 9px;border:1px solid var(--ln);border-radius:999px;color:var(--mu)}.bd.ok{color:var(--ok);border-color:#46f08a55}.bd.o{color:var(--wn);border-color:#ffc24755}
+.bar{height:8px;border-radius:4px;background:#050d17;border:1px solid var(--ln);overflow:hidden;margin:5px 0}.bar i{display:block;height:100%;background:var(--ac)}.bar.w i{background:var(--wn)}.bar.x i{background:var(--er)}
+.mh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.mh b{white-space:nowrap}.mh b.w{color:var(--wn)}.mh b.x{color:var(--er)}
+button.d{color:var(--er);border-color:#ff6b5b66}
+.dg{border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:10px;background:#050d17}.dgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ent{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)}.ua{margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}
+.ovr{margin-top:8px}.ovr.c{cursor:pointer}
 </style></head><body><main>
-<div class="pn hero"><div><h1>Dope<b>Vault</b></h1><div class="mu">Cockpit mk12 · ballistikk</div></div><div><div id="st" class="st"></div><button onclick="fm()" style="margin-top:6px">Feltmodus</button></div></div>
-<div class="tabs"><button id="t-calc" class="on" onclick="tab('calc')">Kalkulator</button><button id="t-ses" onclick="tab('ses')">Økter</button><button id="t-me" onclick="tab('me')">Skyttar</button></div><div id="v-calc"><div id="imp"></div>
+<div class="pn hero"><div><h1>Dope<b>Vault</b></h1><div class="mu">Cockpit mk13 · ballistikk</div></div><div><div id="st" class="st"></div><button onclick="fm()" style="margin-top:6px">Feltmodus</button></div></div>
+<div class="tabs"><button id="t-calc" class="on" onclick="tab('calc')">Kalkulator</button><button id="t-ses" onclick="tab('ses')">Økter</button><button id="t-me" onclick="tab('me')">Skyttar</button></div><div id="v-calc"><div id="imp"></div><div class="pn act" id="act"></div>
 <div class="pn nf"><h2>Utstyr</h2>
 <svg id="rf" viewBox="20 36 1020 240" fill="#2f6f93" style="filter:drop-shadow(0 0 6px #38e8ff55)"><path d="M33 150L140 142L225 138L258 139Q276 142 290 152L335 132L362 128V138L336 166L320 178L306 204L290 228Q276 244 262 243Q246 238 240 233L130 233L50 238Q33 238 33 224Z"/><path d="M330 128H800Q814 130 812 142L806 154L740 157L600 158L430 160L345 170Z"/><rect x="116" y="238" width="12" height="22" rx="2"/><rect x="150" y="238" width="18" height="10" rx="2"/><rect x="766" y="154" width="7" height="13" rx="2"/><path d="M584 112L1030 116V126L584 131Z"/><rect x="1000" y="103" width="8" height="14" rx="1"/><rect x="362" y="106" width="222" height="32" rx="4"/><rect x="368" y="102" width="72" height="18" rx="5"/><circle cx="375" cy="114" r="7"/><path d="M440 122L420 146" stroke="#2f6f93" stroke-width="7" stroke-linecap="round"/><circle cx="418" cy="150" r="10"/><path d="M338 172Q336 198 360 198Q388 198 388 172" fill="none" stroke="#2f6f93" stroke-width="5"/><path d="M360 174L355 190" stroke="#2f6f93" stroke-width="5" stroke-linecap="round"/><rect x="330" y="60" width="68" height="42" rx="7"/><rect x="396" y="68" width="170" height="24" rx="3"/><path d="M560 70L690 60Q702 60 702 72V90Q702 100 690 100L560 90Z"/><rect x="484" y="46" width="28" height="24" rx="7"/><rect x="418" y="90" width="26" height="20" rx="3"/><rect x="546" y="90" width="26" height="20" rx="3"/><g fill="none" stroke="#0b1a2b" stroke-width="3"><path d="M448 114H500M398 62V100M560 70V90M418 100H444M546 100H572M490 58H506"/><circle cx="418" cy="150" r="4"/></g><path d="M703 64V96" stroke="#38e8ff" stroke-width="3" opacity=".85"/></svg>
-<div class="cps" style="grid-template-columns:1fr 1fr"><button class="cp" id="cg" onclick="op('g')"></button><button class="cp" id="cm" onclick="op('m')"></button></div></div>
+<div class="r2"><label>Aktivt våpen<select id="sg" onchange="pickEq('r',this.value)"></select></label><label>Aktiv ammunisjon<select id="sa" onchange="pickEq('a',this.value)"></select></label></div>
+<div class="cps" style="grid-template-columns:1fr 1fr"><button class="cp" id="cg" onclick="op('g')"></button><button class="cp" id="cm" onclick="op('m')"></button></div>
+<details id="ov" ontoggle="ov()" style="margin-top:10px"><summary>Oversikt – skudd, pussing og kombinasjonar</summary><div id="ovc"></div></details></div>
 <div class="pn"><h2>Vind frå – drei hjulet</h2>
 <svg id="dial" viewBox="0 0 200 200"><circle class="rg" cx="100" cy="100" r="88"/><circle class="rg" cx="100" cy="100" r="56"/><g id="tk"></g>
 <path d="M100 84l9 20H91z" fill="#2b5575"/>
@@ -48,23 +59,133 @@ summary{cursor:pointer;color:var(--ac);font-weight:600}
 <div class="pn" id="out"></div>
 <div class="pn"><h2>Kalibrering – lær kalkulatoren</h2><div class="mu" id="pr"></div>
 <div class="r2"><label>Faktisk høgde (klikk, + opp)<input id="kh" type="number" inputmode="numeric" oninput="inp(this)"></label><label>Faktisk vind (klikk, + H)<input id="kw" type="number" inputmode="numeric" oninput="inp(this)"></label></div>
-<div class="r2" style="margin-top:10px"><button onclick="fill()">Bruk predikert</button><button class="p" onclick="logCal()">Logg treff</button></div><div class="mu" id="kl" style="margin-top:8px"></div></div>
-<details class="pn nf" id="dpd" open><summary>D.O.P.E. – loggføringar</summary><div class="mu" style="margin:6px 0">Alle kalibreringar du loggar med «Logg treff» hamnar her. Trykk × for å fjerne ei som er feil.</div><div id="dpc"></div></details>
+<div class="r2" style="margin-top:10px"><button onclick="fill()">Bruk predikert</button><button class="p" onclick="logCal()">Logg treff</button></div><div id="kl" style="margin-top:10px"></div><details id="evd" ontoggle="evoR()" style="margin-top:8px"><summary>Utvikling: oppgitt → kalibrert</summary><div id="evo"></div></details></div>
+<details class="pn nf" id="dpd" open><summary>D.O.P.E. – kalibreringar per kombinasjon</summary><div class="mu" style="margin:6px 0">Kalibreringar frå «Logg treff», gruppert etter våpen + ammunisjon. Trykk × for å fjerne ei som er feil.</div><div id="dpc"></div></details>
 <details class="pn" id="tb" ontoggle="upd()"><summary>Klikktabell 25–600 m</summary><div id="tbc"></div></details>
-<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Same format som mk11. I mk11: Sikkerheitskopi → Vis som tekst → Kopier, og lim inn her.</div><textarea id="tx" rows="4"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis tekst</button><button class="p" onclick="im()">Importer</button></div></details>
+<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Data ligg lokalt i nettlesaren/appen på denne eininga. Filen tek med dokumentbileta. Eldre mk11/mk12c-kopiar kan importerast og blir migrerte automatisk. Import erstattar alt, men dine noverande data blir lagra som reservekopi først.</div><div class="r2"><button onclick="expFile()">Last ned fil</button><button onclick="$('impf').click()">Importer fil</button></div><input id="impf" type="file" accept=".json,application/json" hidden onchange="impFile(this)"><textarea id="tx" rows="4" style="margin-top:8px" placeholder="Tekst-eksport / innliming"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis som tekst</button><button class="p" onclick="im()">Importer tekst</button></div><div class="mu" style="margin-top:8px">Versjon: DopeVault mk13 · dataVersion 13</div></details>
 </div><div id="v-ses" hidden></div><div id="v-me" hidden></div></main><div class="sh" id="sh"></div><div id="ts"></div>
 <script>
-const KEY="skuddlogg-v1",$=i=>document.getElementById(i);
+/* =====================================================================
+   DATAMODELL – DopeVault mk13 (dataVersion 13)
+   ---------------------------------------------------------------------
+   Alt ligg i éi JSON-blokk i localStorage (nøkkel "skuddlogg-v1", same som
+   mk11/mk12c). Dokumentbilete ligg som før i IndexedDB.
+
+   S = {
+     dataVersion: 13,
+     rifles:   [{id, name, kal, sikte, note,
+                 bal:{sh, zero, unit, tw, td},               // siktehøgd, innskyting, klikkverdi, stigning
+                 maint:{interval, base, extra, last, log}}], // pussing-teljar (valfri)
+     ammo:     [{id, name, note, bal:{v0,bc,model,bw,bd,bl,tc,kt}}],
+     profiles: { "<rifleId>::<ammoId>": {                     // KALKULATORPROFIL, éin per kombinasjon
+                   key, rifleId, ammoId, rifleName, ammoName, created,
+                   cal:[{id,date,rifleId,ammoId,dist,h,wc,hm,wm,clk,T,P,hum,w,c,phi,ph,pw,rifle,ammo}] }},
+     unassigned: [ kalibreringar frå mk12c som ikkje kunne knytast eintydig (uavklart) ],
+     sessions: [{id,kind,date,type,place,dist,rifleId,ammoId,rifle,ammo, shots, ...}],
+     calcIn:   {r:<aktivt våpen-ID>, a:<aktiv ammo-ID>, T,P,H,A,w,c,phi,kd,kh,kw,fm},
+     docs, me, cupBest, migration
+   }
+
+   REGLAR
+   - ID-ar (aldri namn) er nøkkelen. "rifle"/"ammo" i økter og kalibreringar er
+     berre namn-kopi for visning (fallback viss utstyret er sletta).
+   - Ei kalibrering ligg i NØYAKTIG éin profil, og fitFor() les berre den profilen.
+     Ingenting blir delt eller overført mellom kombinasjonar.
+   - Økter påverkar aldri kalibreringa. Berre «Logg treff» gjer det.
+   - Slett utstyr => historikk (økter, profilar, kalibreringar) blir liggande.
+   ===================================================================== */
+const KEY="skuddlogg-v1",                 // same nøkkel som mk11/mk12c – data blir migrerte på staden
+KEY_BAK="skuddlogg-v1-pre-mk13",          // rå kopi av mk12c-data, skriven éin gong FØR migrering
+KEY_IMP="skuddlogg-v1-pre-import",        // rå kopi av data rett før ein import erstattar dei
+DV=13,VER="mk13",$=i=>document.getElementById(i);
 const UNITS=[["mil","0,1 MIL"],["mil05","0,05 MIL"],["mil2","0,2 MIL"],["moa","¼ MOA"],["moa8","⅛ MOA"],["moa2","½ MOA"],["moa1","1 MOA"]],TOP=["name","kal","sikte","note"];
-function ld(){let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}if(!Array.isArray(d.sessions))d.sessions=[];["rifles","ammo","cal"].forEach(k=>d[k]=d[k]||[]);d.calcIn=d.calcIn||{};d.docs=d.docs||[];d.me=d.me||{};return d}
-let S=ld();
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg("Klarte ikkje å lagre i nettlesaren.")}}
 function msg(t){const e=$("ts");e.textContent=t;e.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(()=>e.style.display="none",3500)}
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),sgn=n=>(n>0?"+":"")+n,today=()=>new Date().toISOString().slice(0,10);
-const getG=id=>S.rifles.filter(g=>g.id===id)[0],getA=id=>S.ammo.filter(a=>a.id===id)[0];
+const jsq=s=>esc(JSON.stringify(String(s)));   // trygg streng til inline onclick
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6),sgn=n=>(n>0?"+":"")+n;
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")}; // lokal dato (mk12c brukte UTC)
 function num(x,d){const v=parseFloat(String(x==null?"":x).replace(",","."));return isNaN(v)?d:v}
-/* ---- Ballistikk-motor (same som mk11) ---- */
+const pl=(n,e,f)=>n+" "+(n==1?e:f);   // 1 økt / 2 økter
+const pkey=(r,a)=>r+"::"+a;                // profilnøkkel = våpen-ID :: ammo-ID
+const TYPES={jaktfelt:"NJFF Jaktfeltcup (6 hold × 5)",jfute:"NJFF Jaktfelt ute (6×5)",dfs:"DFS Jegerklasse (3+3+3+6)",baneskyting:"DFS Baneskyting (5+5+5+10+10)",felt:"DFS Feltskyting (5×6)",jf3:"DFS Jegerklasse felt (3×6)",jf5:"DFS Jegerklasse felt (5×3)",trening:"Fri trening"},PT={jaktfelt:1,jfute:1,felt:1,jf3:1,jf5:1},INN={jf3:1,jf5:1},DEC={dfs:1,baneskyting:1},KINDS={trening:"Trening",cup:"Cup",stevne:"Stevne"},HOLD=["Due","Rådyrbukk","Tiur","Kråke","Rype","Elgkalv"],HN={jfute:[6,5],felt:[5,6],jf3:[3,6],jf5:[5,3]};
+
+/* ---- Normalisering: sørgjer berre for at strukturen finst, endrar ikkje innhald ---- */
+function ensureIds(list){const seen={};list.forEach(x=>{if(!x.id||seen[x.id])x.id=uid();seen[x.id]=1})}
+function normalize(d){
+  ["sessions","rifles","ammo","docs","unassigned"].forEach(k=>{if(!Array.isArray(d[k]))d[k]=[]});
+  ["calcIn","me","cupBest","profiles"].forEach(k=>{if(!d[k]||typeof d[k]!=="object"||Array.isArray(d[k]))d[k]={}});
+  ensureIds(d.rifles);ensureIds(d.ammo);ensureIds(d.sessions);ensureIds(d.unassigned);
+  d.rifles.concat(d.ammo).forEach(x=>{if(!x.bal||typeof x.bal!=="object")x.bal={}});
+  d.sessions.forEach(s=>{if(!Array.isArray(s.shots))s.shots=[]});
+  Object.keys(d.profiles).forEach(k=>{const p=d.profiles[k];if(!Array.isArray(p.cal))p.cal=[];ensureIds(p.cal)});
+  return d}
+
+/* ---- Profil-hjelparar (d = tilstandsobjekt, slik at migrering kan køyre utan global S) ---- */
+function mkProf(d,r,a,rn,an){const k=pkey(r,a);let p=d.profiles[k];
+  if(!p)p=d.profiles[k]={key:k,rifleId:r,ammoId:a,rifleName:rn||"",ammoName:an||"",created:today(),cal:[]};
+  else{if(rn)p.rifleName=rn;if(an)p.ammoName=an}
+  return p}
+
+/* Knyt eit namn til ein ID. «ok» = kobla (eller tomt namn), «unres» = uavklart (0 eller fleire treff).
+   Vi gjettar ALDRI: berre eitt eksakt namnetreff gir kopling. */
+function linkId(o,nameKey,idKey,list,rep){
+  if(o[idKey]&&list.some(x=>x.id===o[idKey]))return"ok";
+  const nm=String(o[nameKey]==null?"":o[nameKey]).trim();
+  if(!nm){o[idKey]="";return"ok"}
+  const m=list.filter(x=>String(x.name==null?"":x.name).trim()===nm);
+  if(m.length===1){o[idKey]=m[0].id;return"ok"}
+  o[idKey]="";if(m.length>1)rep.ambiguous++;return"unres"}
+
+/* =====================================================================
+   MIGRERING mk11/mk12c -> mk13 (køyrer éin gong; dataVersion hindrar gjentaking)
+   1. Les gamle data (toppnivå-nøklar vi ikkje kjenner blir behaldne uendra).
+   2. Gi våpen, ammo, økter og kalibreringar stabile ID-ar der dei manglar.
+   3. Knyt økter til våpen-ID og ammo-ID via eksakt, eintydig namn.
+   4. Flytt gamle kalibreringar (S.cal) inn i profilen til rett kombinasjon.
+      Kan dei ikkje knytast eintydig => S.unassigned (brukaren tilordnar sjølv).
+   5. Lag ein profil for kvar kombinasjon som kan identifiserast.
+   6. Alt anna (dokument, skyttarinfo, kalkulatorverdiar, cup-val) blir med uendra.
+   ===================================================================== */
+function migrate(old,label){
+  const d=Object.assign({},old),rep={from:label,date:today(),rifles:0,ammo:0,sessions:0,sessOk:0,sessUnres:0,cal:0,calOk:0,calUnres:0,profiles:0,ambiguous:0,seen:false};
+  const oldCal=Array.isArray(old.cal)?old.cal:[];delete d.cal;
+  normalize(d);
+  d.sessions.forEach(s=>{rep.sessions++;
+    if(!s.kind)s.kind=s.cup?"cup":s.match?"stevne":"trening";                                  // som mk11 (idempotent)
+    if(INN[s.type])s.shots=s.shots.map(x=>x>=5?2:x>=3?1:x);                                    // som mk11 (idempotent)
+    const r1=linkId(s,"rifle","rifleId",d.rifles,rep),a1=linkId(s,"ammo","ammoId",d.ammo,rep);
+    if(r1=="unres"||a1=="unres")rep.sessUnres++;else rep.sessOk++;
+    if(s.rifleId&&s.ammoId)mkProf(d,s.rifleId,s.ammoId,s.rifle,s.ammo)});
+  const seen={};
+  oldCal.forEach(c=>{rep.cal++;if(!c.id||seen[c.id])c.id=uid();seen[c.id]=1;
+    const r1=linkId(c,"rifle","rifleId",d.rifles,rep),a1=linkId(c,"ammo","ammoId",d.ammo,rep);
+    if(r1=="ok"&&a1=="ok"&&c.rifleId&&c.ammoId){mkProf(d,c.rifleId,c.ammoId,c.rifle,c.ammo).cal.push(c);rep.calOk++}
+    else{c.unres=true;d.unassigned.push(c);rep.calUnres++}});
+  const ci=d.calcIn||{};
+  if(d.rifles.some(g=>g.id===ci.r)&&d.ammo.some(a=>a.id===ci.a)){
+    const g=d.rifles.find(x=>x.id===ci.r),a=d.ammo.find(x=>x.id===ci.a);mkProf(d,g.id,a.id,g.name,a.name)}
+  rep.rifles=d.rifles.length;rep.ammo=d.ammo.length;rep.profiles=Object.keys(d.profiles).length;
+  d.dataVersion=DV;d.migration=rep;return d}
+
+/* ---- Oppstart: les -> evt. migrer -> returner tilstand ---- */
+let LOCK=false,MIGRATED=false;   // LOCK: skriv ikkje til lagring (t.d. øydelagde data eller sikkerheitskopi feila)
+function loadState(){
+  let raw=null,d=null;
+  try{raw=localStorage.getItem(KEY)}catch(e){}
+  if(raw){try{d=JSON.parse(raw)}catch(e){d=null}}
+  if(raw&&(!d||typeof d!=="object"||Array.isArray(d))){        // øydelagt tekst: sikre råkopi, overskriv ikkje
+    try{if(!localStorage.getItem(KEY_BAK))localStorage.setItem(KEY_BAK,raw)}catch(e){}
+    LOCK=true;setTimeout(()=>msg("Klarte ikkje lese lagra data. Råkopi er sikra. Importer ei sikkerheitskopi for å halde fram."),400);
+    return normalize({dataVersion:DV})}
+  if(raw&&!(d.dataVersion>=DV)){                                // eldre format: sikkerheitskopi FØR migrering
+    let ok=true;
+    try{if(!localStorage.getItem(KEY_BAK))localStorage.setItem(KEY_BAK,raw)}catch(e){ok=false}
+    d=migrate(d,"mk11/mk12c");MIGRATED=true;
+    if(!ok){LOCK=true;setTimeout(()=>msg("Klarte ikkje lage sikkerheitskopi. Lagring er slått av. Eksporter data først."),400)}
+    return d}
+  d=normalize(d||{});d.dataVersion=DV;return d}
+
+/* ---- Ballistikk-motor (uendra frå mk11/mk12c) ---- */
 const G1=[0,.2629,.2,.2344,.4,.2104,.5,.2032,.6,.2034,.7,.2165,.75,.2313,.8,.2546,.85,.2901,.9,.3415,.95,.4084,1,.4805,1.05,.5427,1.1,.5883,1.15,.6191,1.2,.6393,1.3,.6589,1.4,.6625,1.5,.6573,1.6,.6474,1.8,.621,2,.5934,2.2,.5685,2.4,.5481,2.6,.5325,2.8,.5211,3,.5133,3.5,.504,4,.5006,5,.4988];
 const G7=[0,.1198,.5,.1194,.7,.1202,.75,.1215,.8,.1242,.85,.1306,.9,.1464,.925,.166,.95,.2054,.975,.2993,1,.3803,1.025,.4015,1.05,.4043,1.1,.4014,1.15,.3955,1.2,.3884,1.3,.3732,1.4,.358,1.5,.344,1.6,.3315,1.7,.3209,1.8,.3117,1.9,.3042,2,.298,2.2,.2864,2.4,.2752,2.6,.2643,2.8,.2533,3,.2424,3.5,.2154,4,.1935,5,.1618];
 function cdf(t,m){if(m<=t[0])return t[1];for(let i=2;i<t.length;i+=2)if(m<=t[i])return t[i-1]+(t[i+1]-t[i-1])*(m-t[i-2])/(t[i]-t[i-2]);return t[t.length-1]}
@@ -77,51 +198,129 @@ function model(b,e,maxD,step){const v0s=b.v0+b.kt*(e.T-b.tc);return{o:fly(b,v0s,
 function spinSg(b,e,v0){if(!(b.tw>0&&b.bd>0&&b.bl>0&&b.bw>0))return null;const d=b.bd/25.4,l=b.bl/b.bd,tc=b.tw/d,gr=b.bw*15.4324;return 30*gr/(tc*tc*d*d*d*l*(1+l*l))*Math.pow(v0*3.28084/2800,1/3)*((e.T*1.8+32+460)/519)*(29.92/(e.P*.02953))}
 function calcEnv(){const A=String(CX.A).trim(),P=String(CX.P).trim(),p=P!==""?num(P,1013.25):A!==""?1013.25*Math.pow(1-2.25577e-5*num(A,0),5.25588):1013.25;return{T:num(CX.T,15),P:p,hum:num(CX.H,0),w:num(CX.w,0),c:num(CX.c,3),g:Math.cos(num(CX.phi,0)*Math.PI/180)}}
 function milAt(b,e,D,ang){const v0s=b.v0+b.kt*(e.T-b.tc),o=fly(b,v0s,e.T,e.P,e.g!=null?e.g:Math.cos((e.phi||0)*Math.PI/180),ang==null?zeroAng(b):ang,D,D,e.hum);if(!o.length)return null;const p=o[0];return{h:-p.y/D*1000,w:e.w*Math.sin(e.c*Math.PI/6)*(p.t-D/v0s)/D*1000}}
-function fitFor(g,a){const b=balOf(g,a),r={n:0,v0:b.v0,bc:b.bc,wf:1,bcFit:false};if(!g||!a)return r;const es=S.cal.filter(c=>c.rifle===g.name&&c.ammo===a.name);r.n=es.length;if(!es.length)return r;
-const key=JSON.stringify([es,b]);if(fitFor.k===key)return fitFor.r;const hs=es.filter(c=>c.hm!=null),ds=hs.map(c=>c.dist);let best=1e18,bb=null,bl=[1];
-if(hs.length>=3&&Math.max.apply(null,ds)/Math.min.apply(null,ds)>=1.5){bl=[];for(let q=-6;q<=6;q++)bl.push(1+q*.05);r.bcFit=true}
-if(hs.length)for(let vi=-15;vi<=15;vi++)bl.forEach(bs=>{const tt=Object.assign({},b,{v0:b.v0*(1+vi/100),bc:b.bc*bs}),z=zeroAng(tt);let err=1e-5*vi*vi+(bs-1)*(bs-1)*1e-3;hs.forEach(c=>{const m=milAt(tt,c,c.dist,z);err+=m?Math.pow(m.h-c.hm,2):1e6});if(err<best){best=err;bb=tt}});
-const t0=bb||b,ww=es.filter(c=>c.wm!=null&&c.w);let sxy=0,sxx=0;ww.forEach(c=>{const m=milAt(t0,c,c.dist,null);if(m){sxy+=m.w*c.wm;sxx+=m.w*m.w}});
-if(ww.length>=2&&sxx>.01)r.wf=Math.min(2,Math.max(.5,sxy/sxx));if(bb){r.v0=bb.v0;r.bc=bb.bc}fitFor.k=key;fitFor.r=r;return r}
-/* ---- Tilstand ---- */
+let S=loadState();
+/* ---- Lagring. Held pussing-teljaren konsistent når økter blir sletta ---- */
+function save(){
+  if(LOCK){msg("Lagring er av (sjå Data og sikkerheitskopi). Eksporter data.");return}
+  S.rifles.forEach(g=>{if(g.maint){const t=rifleShots(g.id);if(num(g.maint.base,0)>t)g.maint.base=t}});
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){msg("Klarte ikkje å lagre i nettlesaren.")}}
+if(MIGRATED)save();
+const getG=id=>S.rifles.find(g=>g.id===id),getA=id=>S.ammo.find(a=>a.id===id);
+const profOf=(g,a)=>g&&a?S.profiles[pkey(g.id,a.id)]||null:null;
+const getProf=(r,a)=>mkProf(S,r,a,(getG(r)||{}).name,(getA(a)||{}).name);
+/* Namn til visning: noverande namn viss utstyret finst, elles lagra namn merkt «sletta»/«uavklart» */
+function eqLabel(id,name,list){const x=list.find(y=>y.id===id);if(x)return x.name;if(id)return(name||"?")+" (sletta)";return name?name+" (uavklart)":""}
+const eqL=s=>[eqLabel(s.rifleId,s.rifle,S.rifles),eqLabel(s.ammoId,s.ammo,S.ammo)].filter(Boolean).join(" + ");
+/* ---- Skotteljing (frå øktene) ---- */
+const rifleShots=id=>S.sessions.reduce((n,s)=>n+(s.rifleId===id?s.shots.length:0),0);
+function shotIdx(){const R={},A={},C={};let tot=0,se=0,none=0;
+  S.sessions.forEach(s=>{const n=s.shots.length;if(!n)return;tot+=n;se++;
+    const add=(o,k,nm)=>{const x=o[k]||(o[k]={sh:0,se:0,nm:nm});x.sh+=n;x.se++};
+    if(s.rifleId)add(R,s.rifleId,s.rifle);if(s.ammoId)add(A,s.ammoId,s.ammo);
+    if(s.rifleId&&s.ammoId)add(C,pkey(s.rifleId,s.ammoId),[s.rifle,s.ammo]);
+    if(!s.rifleId&&!s.ammoId)none+=n});
+  return{R,A,C,tot,se,none}}
+/* ---- Vedlikehald: pussing etter N skudd, med nedteljing ----
+   skudd sidan sist = (økt-skudd for våpenet − base) + extra.  «Pussa no» set base = noverande sum og extra = 0. */
+const gm=g=>g.maint=g.maint||{interval:"",base:0,extra:0,last:"",log:[]};
+function mInfo(g){const m=g&&g.maint,iv=m?num(m.interval,0):0;if(!(iv>0))return null;
+  const tot=rifleShots(g.id),base=Math.min(num(m.base,0),tot),since=Math.max(0,tot-base+num(m.extra,0)),left=iv-since;
+  return{iv,since,left,pct:Math.min(100,since/iv*100),cls:left<0?"x":left<=Math.max(5,iv*.1)?"w":"",last:m.last||""}}
+const mTxt=i=>i.left>0?i.left+" skudd att":i.left==0?"På tide å pusse":"Forfalt med "+(-i.left)+" skudd";
+const mBar=i=>`<div class="bar ${i.cls}"><i style="width:${i.pct.toFixed(0)}%"></i></div>`;
+const mSub=i=>i.since+" av "+i.iv+" skudd "+(i.last?"sidan pussing "+i.last:"sidan teljaren starta");
+
+/* ---- Kalibreringsfit (same matematikk som mk12c) – no PER PROFIL ----
+   fitCore() tek berre kalibreringane den får inn. fitFor() gir den berre den aktive
+   kombinasjonen sin profil, og kallar aldri andre profilar. Oppgitt V0/BC blir ALDRI overskrivne;
+   kalibrert verdi er berre eit utrekna resultat (r.v0, r.bc, r.wf). */
+function fitCore(b,es){
+  const r={n:es.length,v0:b.v0,bc:b.bc,wf:1,bcFit:false,nh:0,nw:0};
+  if(!es.length)return r;
+  const hs=es.filter(c=>c.hm!=null),ds=hs.map(c=>c.dist);let best=1e18,bb=null,bl=[1];
+  if(hs.length>=3&&Math.max.apply(null,ds)/Math.min.apply(null,ds)>=1.5){bl=[];for(let q=-6;q<=6;q++)bl.push(1+q*.05);r.bcFit=true}
+  if(hs.length)for(let vi=-15;vi<=15;vi++)bl.forEach(bs=>{const tt=Object.assign({},b,{v0:b.v0*(1+vi/100),bc:b.bc*bs}),z=zeroAng(tt);let err=1e-5*vi*vi+(bs-1)*(bs-1)*1e-3;hs.forEach(c=>{const m=milAt(tt,c,c.dist,z);err+=m?Math.pow(m.h-c.hm,2):1e6});if(err<best){best=err;bb=tt}});
+  const t0=bb||b,ww=es.filter(c=>c.wm!=null&&c.w);let sxy=0,sxx=0;
+  ww.forEach(c=>{const m=milAt(t0,c,c.dist,null);if(m){sxy+=m.w*c.wm;sxx+=m.w*m.w}});
+  if(ww.length>=2&&sxx>.01){r.wf=Math.min(2,Math.max(.5,sxy/sxx));r.nw=ww.length}
+  if(bb){r.v0=bb.v0;r.bc=bb.bc}r.nh=hs.length;return r}
+let FC={};   // cache per profilnøkkel: {k:nøkkel av (kalibreringar + ballistikkdata), r:resultat}
+function fitFor(g,a){
+  const b=balOf(g,a),r={n:0,v0:b.v0,bc:b.bc,wf:1,bcFit:false,nh:0,nw:0},p=profOf(g,a);
+  if(!p||!p.cal.length)return r;                       // ingen kalibreringar => oppgitte verdiar
+  const key=JSON.stringify([p.cal,b]),c=FC[p.key];if(c&&c.k===key)return c.r;
+  const x=fitCore(b,p.cal);FC[p.key]={k:key,r:x};return x}
+/* Utvikling: kalibrert verdi etter kvar registrering (kronologisk). Berre for den aktive profilen. */
+let EV={k:"",rows:[]};
+function fitHist(g,a){const p=profOf(g,a);if(!p||!p.cal.length)return[];const b=balOf(g,a),key=JSON.stringify([p.cal,b]);if(EV.k===key)return EV.rows;
+  const cs=p.cal.slice().sort((x,y)=>String(x.date).localeCompare(String(y.date)));
+  EV={k:key,rows:cs.map((c,i)=>({c,r:fitCore(b,cs.slice(0,i+1))}))};return EV.rows}
+/* ---- Tilstand: CX.r / CX.a = AKTIVT våpen-ID og ammo-ID (definerer aktiv kalkulatorprofil) ---- */
 let CX=Object.assign({r:"",a:"",T:"15",P:"",H:"",A:"",w:"0",c:"3",phi:"0",kd:"100",kh:"",kw:""},S.calcIn),LR=null;
 const okA=a=>a&&a.bal&&num(a.bal.v0,0)&&num(a.bal.bc,0);
-function fix(){if(!getG(CX.r))CX.r=(S.rifles[0]||{}).id||"";if(!okA(getA(CX.a))){const a=S.ammo.filter(okA)[0]||S.ammo[0];CX.a=a?a.id:""}if(!num(CX.kd,0))CX.kd="100"}
+/* Rettar berre ugyldige ID-ar (sletta utstyr). Byter ALDRI stille ei gyldig val (mk12c-feil: ny ammo blei bytt ut). */
+function fix(){if(!getG(CX.r))CX.r=(S.rifles[0]||{}).id||"";if(!getA(CX.a)){const a=S.ammo.filter(okA)[0]||S.ammo[0];CX.a=a?a.id:""}if(!num(CX.kd,0))CX.kd="100"}
 function sv(){S.calcIn=Object.assign({},CX);save()}
 function inp(el){CX[el.id]=el.value;sv();upd()}
+
 /* ---- Vindhjul ---- */
 (function(){let h="";for(let i=1;i<=12;i++){const a=i*Math.PI/6,s=Math.sin(a),c=Math.cos(a);h+=`<text x="${(100+72*s).toFixed(1)}" y="${(100-72*c).toFixed(1)}">${i}</text><line x1="${(100+84*s).toFixed(1)}" y1="${(100-84*c).toFixed(1)}" x2="${(100+88*s).toFixed(1)}" y2="${(100-88*c).toFixed(1)}" stroke="#2b5575" stroke-width="2"/>`}$("tk").innerHTML=h;
 const dl=$("dial");function pa(ev){const r=dl.getBoundingClientRect();let h=Math.round(Math.atan2(ev.clientX-r.left-r.width/2,-(ev.clientY-r.top-r.height/2))*180/Math.PI/30);h=((h%12)+12)%12||12;CX.c=String(h);sv();upd()}
 dl.onpointerdown=e=>{dl.setPointerCapture(e.pointerId);pa(e);dl.onpointermove=pa};dl.onpointerup=()=>{dl.onpointermove=null}})();
 const SL=[["T","Temperatur","°C",-30,35,1],["w","Vindfart","m/s",0,20,.5],["phi","Helling (+ opp)","°",-45,45,1],["kd","Avstand","m",15,300,1]];
 $("sl").innerHTML=SL.map(s=>`<label>${s[1]} <b id="v${s[0]}" style="color:var(--ink)"></b><input id="${s[0]}" type="range" min="${s[3]}" max="${s[4]}" step="${s[5]}" oninput="inp(this)">${s[0]=="kd"?'<input id="kdn" type="number" inputmode="decimal" placeholder="Eigen avstand (m), òg utanfor 15–300" oninput="CX.kd=this.value;sv();upd()">':""}</label>`).join("");
-/* ---- Utstyrsark ---- */
+/* ---- Utstyrsark (våpen / ammunisjon). Val av aktivt utstyr skjer i Utstyr-panelet. ---- */
 function F(t,k,l,ph){const o=t=="g"?getG(CX.r):getA(CX.a),v=TOP.indexOf(k)>=0?o[k]:(o.bal||{})[k];return`<label>${l}<input value="${esc(v)}" placeholder="${ph||""}" onchange="sp('${t}','${k}',this.value)"></label>`}
 function SEL(t,k,l,opts){const o=t=="g"?getG(CX.r):getA(CX.a),cur=(o.bal||{})[k]||opts[0][0];return`<label>${l}<select onchange="sp('${t}','${k}',this.value)">${opts.map(x=>`<option value="${x[0]}"${x[0]==cur?" selected":""}>${x[1]}</option>`).join("")}</select></label>`}
 const R2=(a,b)=>`<div class="r2">${a}${b}</div>`;
-function sp(t,k,v){const o=t=="g"?getG(CX.r):getA(CX.a),f=t=="g"?"rifle":"ammo";if(TOP.indexOf(k)>=0){if(k=="name"){S.sessions.forEach(s=>{if(s[f]===o.name)s[f]=v});S.cal.forEach(c=>{if(c[f]===o.name)c[f]=v})}o[k]=v}else{o.bal=o.bal||{};o.bal[k]=v;if(t=="a"&&k=="v0")delete o.bal.v0c}save();upd()}
+function renameEq(t,o,v){   // ID-ane endrar seg ikkje; berre visingsnamn blir oppdaterte
+  const idk=t=="g"?"rifleId":"ammoId",nk=t=="g"?"rifle":"ammo",pk=t=="g"?"rifleName":"ammoName";
+  S.sessions.forEach(s=>{if(s[idk]===o.id)s[nk]=v});
+  Object.keys(S.profiles).forEach(k=>{const p=S.profiles[k];if(p[idk]===o.id){p[pk]=v;p.cal.forEach(c=>{c[nk]=v})}})}
+function sp(t,k,v){const o=t=="g"?getG(CX.r):getA(CX.a);if(!o)return;
+  if(TOP.indexOf(k)>=0){if(k=="name")renameEq(t,o,v);o[k]=v}else{o.bal=o.bal||{};o.bal[k]=v}
+  save();upd()}
 function ng(){const g={id:uid(),name:"Nytt våpen",kal:"",sikte:"",note:"",bal:{}};S.rifles.push(g);CX.r=g.id;sv()}
 function na(){const a={id:uid(),name:"Ny ammunisjon",note:"",bal:{}};S.ammo.push(a);CX.a=a.id;sv()}
-function op(w){if(w!="m"&&!getG(CX.r))ng();if(w=="m"&&!getA(CX.a))na();const g=getG(CX.r),a=getA(CX.a);let h="";
-if(w=="g")h=`<h2>Våpen</h2><label>Vel våpen<select onchange="CX.r=this.value;sv();op('g')">${S.rifles.map(x=>`<option value="${x.id}"${x.id==g.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`+F("g","name","Namn")+R2(F("g","kal","Kaliber",".22 LR"),F("g","sikte","Sikte","t.d. Vector Optics 34 mm"))+R2(F("g","sh","Siktehøgd (mm)","50"),F("g","zero","Innskyting (m)","100"))+R2(SEL("g","unit","Klikkverdi",UNITS),F("g","tw","Stigning 1:X tommar","16"))+SEL("g","td","Stigningsretning",[["h","Høgre"],["v","Venstre"]])+'<button style="width:100%;margin-top:10px" onclick="ng();op(\'g\')">+ Nytt våpen</button>';
-if(w=="m")h=`<h2>Ammunisjon</h2><label>Vel ammunisjon<select onchange="CX.a=this.value;sv();op('m')">${S.ammo.map(x=>`<option value="${x.id}"${x.id==a.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select></label>`+F("a","name","Namn")+R2(F("a","v0","V0 (m/s)","800"),F("a","bc","BC","0.45"))+R2(SEL("a","model","Modell",[["G7","G7"],["G1","G1"]]),F("a","bw","Kulevekt (g)","10.9"))+R2(F("a","bd","Diameter (mm)","5.6"),F("a","bl","Lengd (mm)","9.5"))+R2(F("a","tc","Temp ved innskyting (°C)","15"),F("a","kt","Fart per °C (m/s)","0.7"))+(a.bal&&a.bal.v0c?`<div class="mu">Kalibrert fart: ${esc(a.bal.v0c)} m/s</div>`:"")+'<button style="width:100%;margin-top:10px" onclick="na();op(\'m\')">+ Ny ammunisjon</button>';
+function pickEq(t,v){CX[t]=v;sv();cl();upd()}
+function useCombo(r,a){if(!getG(r)||!getA(a))return msg("Utstyret finst ikkje lenger.");CX.r=r;CX.a=a;sv();upd();window.scrollTo(0,0)}
+function delEq(t){const o=t=="g"?getG(CX.r):getA(CX.a);if(!o)return;const f=t=="g"?"rifleId":"ammoId";
+  const ns=S.sessions.filter(s=>s[f]===o.id).length,nc=Object.keys(S.profiles).reduce((n,k)=>n+(S.profiles[k][f]===o.id?S.profiles[k].cal.length:0),0);
+  if(!confirm("Slette «"+o.name+"» frå utstyrslista?\n\n"+ns+" økter og "+nc+" kalibreringar knytte til utstyret blir IKKJE sletta. Dei blir liggande som historikk, merkte «sletta».\n\nFortsette?"))return;
+  if(t=="g")S.rifles=S.rifles.filter(x=>x.id!==o.id);else S.ammo=S.ammo.filter(x=>x.id!==o.id);
+  save();cl();upd()}
+/* ---- Pussing ---- */
+function setInt(v){const g=getG(CX.r);gm(g).interval=v.trim();save();op("g");upd()}
+function setSince(v){const g=getG(CX.r),m=gm(g),tot=rifleShots(g.id),base=Math.min(num(m.base,0),tot);m.extra=num(v,0)-(tot-base);save();op("g");upd()}
+function maintReset(){const g=getG(CX.r),i=mInfo(g);if(!i)return;
+  if(!confirm("Nullstille pussing-teljaren for «"+g.name+"»?\n\nDet blir logga at våpenet er pussa i dag etter "+i.since+" skudd."))return;
+  const m=gm(g);m.log=(m.log||[]).concat([{date:today(),shots:i.since}]);m.base=rifleShots(g.id);m.extra=0;m.last=today();save();op("g");upd()}
+function op(w){if(w!="m"&&!getG(CX.r))ng();if(w=="m"&&!getA(CX.a))na();const g=getG(CX.r),a=getA(CX.a),x=shotIdx();let h="";
+if(w=="g"){const i=mInfo(g),m=g.maint||{},st=x.R[g.id]||{sh:0,se:0},lg=(m.log||[]).slice(-3).reverse();
+h=`<h2>Våpen</h2>`+F("g","name","Namn")+R2(F("g","kal","Kaliber",".22 LR"),F("g","sikte","Sikte","t.d. Vector Optics 34 mm"))+R2(F("g","sh","Siktehøgd (mm)","50"),F("g","zero","Innskyting (m)","100"))+R2(SEL("g","unit","Klikkverdi",UNITS),F("g","tw","Stigning 1:X tommar","16"))+SEL("g","td","Stigningsretning",[["h","Høgre"],["v","Venstre"]])+
+`<h2 style="margin-top:14px">Vedlikehald – pussing</h2><label>Puss etter (skudd, tomt = av)<input type="number" inputmode="numeric" value="${esc(m.interval)}" placeholder="t.d. 150" onchange="setInt(this.value)"></label>`+
+(i?`<div class="mh" style="margin-top:8px"><span class="mu">Status</span><b class="${i.cls}">${mTxt(i)}</b></div>${mBar(i)}<label>Skudd sidan sist pussing<input type="number" inputmode="numeric" value="${i.since}" onchange="setSince(this.value)"></label><div class="mu">Skudd frå øktene tel automatisk. Endre talet om du har skote utanfor registrerte økter, eller for å starte frå eit anna tal. Teljaren byrjar på alle skudd som er registrerte med våpenet.</div><button style="width:100%;margin-top:8px" onclick="maintReset()">Pussa no – nullstill teljar</button>`+(lg.length?`<div class="mu" style="margin-top:6px">Tidlegare: ${lg.map(l=>esc(l.date)+" ("+l.shots+" skudd)").join(" · ")}</div>`:""):"")+
+`<div class="mu" style="margin-top:10px">Totalt registrert: <b style="color:var(--ink)">${st.sh}</b> skudd i ${pl(st.se,"økt","økter")}.</div><button style="width:100%;margin-top:10px" onclick="ng();op('g')">+ Nytt våpen</button><button class="d" style="width:100%;margin-top:8px" onclick="delEq('g')">Slett våpen</button>`}
+if(w=="m"){const st=x.A[a.id]||{sh:0,se:0};
+h=`<h2>Ammunisjon</h2>`+F("a","name","Namn")+R2(F("a","v0","V0 (m/s)","800"),F("a","bc","BC","0.45"))+R2(SEL("a","model","Modell",[["G7","G7"],["G1","G1"]]),F("a","bw","Kulevekt (g)","10.9"))+R2(F("a","bd","Diameter (mm)","5.6"),F("a","bl","Lengd (mm)","9.5"))+R2(F("a","tc","Temp ved innskyting (°C)","15"),F("a","kt","Fart per °C (m/s)","0.7"))+
+`<div class="mu" style="margin-top:8px">Oppgitt V0 og BC her er utgangspunktet. Kalibreringar høyrer til kombinasjonen våpen + ammo og overskriv aldri desse verdiane.</div><div class="mu" style="margin-top:8px">Totalt registrert: <b style="color:var(--ink)">${st.sh}</b> skudd i ${pl(st.se,"økt","økter")}.</div><button style="width:100%;margin-top:10px" onclick="na();op('m')">+ Ny ammunisjon</button><button class="d" style="width:100%;margin-top:8px" onclick="delEq('m')">Slett ammunisjon</button>`}
 $("sh").innerHTML=h+'<button class="p" style="width:100%;margin-top:12px" onclick="cl()">Ferdig</button>';$("sh").classList.add("o");
-document.querySelectorAll(".hs").forEach(e=>e.classList.toggle("on",e.dataset.w==w));["g","m"].forEach(k=>$("c"+k).classList.toggle("on",k==w));upd()}
+[["g","cg"],["m","cm"]].forEach(k=>$(k[1]).classList.toggle("on",k[0]==w));upd()}
 function cl(){$("sh").classList.remove("o");document.querySelectorAll(".hs,.cp").forEach(e=>e.classList.remove("on"))}
+
 /* ---- Oppdatering ---- */
-function upd(){fix();dp();const g=getG(CX.r),a=getA(CX.a),U=Object.fromEntries(UNITS),gb=(g&&g.bal)||{};
-$("imp").innerHTML=S.rifles.length&&S.ammo.length?"":'<div class="pn"><h2>Kom i gang</h2><div class="mu">Ingen data enno. Importer frå mk11 nedst, eller trykk på geværet for å leggje inn utstyr.</div></div>';
-$("cg").innerHTML=`<b>Våpen</b>${g?esc(g.name)+"<br>"+esc(g.kal)+" · "+esc(gb.sh||"50")+" mm · "+esc(gb.zero||"100")+" m":"Legg til"}`;
-$("cm").innerHTML=`<b>Ammo</b>${a?esc(a.name)+"<br>"+(a.bal&&a.bal.v0?esc(a.bal.v0)+" m/s":"–"):"Legg til"}`;
+function upd(){fix();const g=getG(CX.r),a=getA(CX.a),gb=(g&&g.bal)||{};hdr(g,a);dp();ov();
+$("cg").innerHTML=`<b>Rediger våpen</b>${g?esc(g.name)+"<br>"+esc(g.kal)+" · "+esc(gb.sh||"50")+" mm · "+esc(gb.zero||"100")+" m":"Legg til"}`;
+$("cm").innerHTML=`<b>Rediger ammo</b>${a?esc(a.name)+"<br>"+(a.bal&&a.bal.v0?esc(a.bal.v0)+" m/s":"–")+(a.bal&&a.bal.bc?" · BC "+esc(a.bal.bc):""):"Legg til"}`;
 [["T"," °C"],["w"," m/s"],["phi","°"],["kd"," m"]].forEach(x=>{$("v"+x[0]).textContent=CX[x[0]]+x[1];const e=$(x[0]);if(document.activeElement!==e)e.value=CX[x[0]]});
 {const kn=$("kdn");if(document.activeElement!==kn)kn.value=CX.kd}["P","H","A","kh","kw"].forEach(k=>{const e=$(k);if(document.activeElement!==e)e.value=CX[k]});
 const c=num(CX.c,3);$("ar").setAttribute("transform","rotate("+c*30+" 100 100)");$("cw").textContent=c+" · "+({12:"rett imot",3:"frå høgre",6:"bakfrå",9:"frå venstre"}[c]||"klokka "+c);
-if(!g||!okA(a)){LR=null;$("st").textContent="○ Manglar V0/BC";$("st").className="st o";$("out").innerHTML='<h2>Prediksjon</h2><div class="mu">Trykk på magasinet og legg inn V0 og BC.</div>';$("tbc").innerHTML="";$("pr").textContent="";$("kl").textContent="";return}
+if(!g||!okA(a)){LR=null;$("st").textContent="○ Manglar V0/BC";$("st").className="st o";$("out").innerHTML='<h2>Prediksjon</h2><div class="mu">Trykk på magasinet og legg inn V0 og BC.</div>';$("tbc").innerHTML="";$("pr").textContent="";$("kl").innerHTML="";evoR();return}
 const b=balOf(g,a),f=fitFor(g,a),e=calcEnv();b.v0=f.v0;b.bc=f.bc;
 const v0s=b.v0+b.kt*(e.T-b.tc),sg=spinSg(b,e,v0s),clk=clkMil(b),mo=/^moa/.test(b.unit),u=mo?3.43775:1,ul=mo?" MOA":" MIL";
 const cr=p=>{const mil=-p.y/p.d*1000,wm=e.w*Math.sin(e.c*Math.PI/6)*(p.t-p.d/v0s)/p.d*1000*f.wf;return{hm:mil,hc:Math.round(mil/clk),wm:wm,wc:Math.round(wm/clk),cm:wm*p.d/10}};
 const spc=p=>b.td*1.25*(sg+1.2)*Math.pow(p.t,1.83)*2.54,D=num(CX.kd,100),mk=model(b,e,D,D),p=mk.o[0],m=model(b,e,600,5);
-$("st").textContent=f.n?"● Kalibrert · "+f.n+" logg":"○ Ikkje kalibrert";$("st").className="st"+(f.n?"":" o");
+$("st").textContent=f.n?"● Kalibrert · "+f.n:"○ Ikkje kalibrert";$("st").className="st"+(f.n?"":" o");
 if(!p){$("out").innerHTML='<h2>Prediksjon</h2><div class="mu">Kula når ikkje '+D+' m.</div>';return}
 const r=cr(p);LR=r;const sc=sg!=null?spc(p):0,sk=sg!=null?Math.round(Math.abs(sc)*10/D/clk):0,fmm=c=>{const v=Math.abs(c)*10;return v<100?v.toFixed(1):Math.round(v)};
 const cp=m.o.filter(q=>q.d>=15),mil=cp.map(q=>[q.d,-q.y/q.d*1000*u]),cmv=cp.map(q=>[q.d,q.y*100]),rg=v=>[Math.min(0,...v.map(q=>q[1])),Math.max(.1,...v.map(q=>q[1]))];
@@ -132,26 +331,108 @@ const tk=[15,100,200,300,400,500,600].map(d=>`<text x="${X(d).toFixed(1)}" y="14
 const ax=(Y,a,b,x,an,c)=>[[b,fl(b)],[0,"0"],[a,fl(a)]].filter((t,i)=>i==1||Math.abs(Y(t[0])-Y(0))>9).map(t=>`<text x="${x}" y="${(Y(t[0])+3).toFixed(1)}" fill="${c}" font-size="8" text-anchor="${an}">${t[1]}</text>`).join("");
 const mx=D>=15&&D<=600?`<line x1="${X(D).toFixed(1)}" x2="${X(D).toFixed(1)}" y1="8" y2="130" stroke="#7b9bb5" stroke-dasharray="3 3"/><circle cx="${X(D).toFixed(1)}" cy="${Y1(r.hm*u).toFixed(1)}" r="3" fill="#38e8ff"/><circle cx="${X(D).toFixed(1)}" cy="${Y2(p.y*100).toFixed(1)}" r="3" fill="#46f08a"/>`:"";
 const ch=`<svg viewBox="0 0 320 150" width="100%"><rect x="34" y="8" width="238" height="122" fill="none" stroke="#16304a"/><path d="M34 ${Y1(0).toFixed(1)}H272" stroke="#38e8ff" opacity=".3"/><path d="M34 ${Y2(0).toFixed(1)}H272" stroke="#46f08a" opacity=".3"/>${tk}${ax(Y1,a1,b1,30,"end","#38e8ff")}${ax(Y2,a2,b2,276,"start","#46f08a")}${pl(mil,Y1,"#38e8ff")}${pl(cmv,Y2,"#46f08a")}${mx}</svg><div class="mu"><span style="color:#38e8ff">━</span> Høgdekorreksjon (${ul.trim()}, venstre akse) · <span style="color:#46f08a">━</span> Kulebane (cm over/under siktelinja, høgre akse) · 15–600 m</div>`;
-$("out").innerHTML=`<h2>Prediksjon på ${D} m</h2><div class="hud"><div class="t"><i>Høgde</i><b>${r.hc>=0?"▲ ":"▼ "}${Math.abs(r.hc)}</b><small>klikk ${r.hc>=0?"opp":"ned"} · ${(r.hm*u).toFixed(2)}${ul}</small></div>
+$("out").innerHTML=`<h2>Prediksjon på ${D} m</h2><div class="mu" style="margin:-4px 0 8px">${esc(g.name)} + ${esc(a.name)} · ${f.n?"kalibrert ("+f.n+")":"oppgitte verdiar, ikkje kalibrert"}</div><div class="hud"><div class="t"><i>Høgde</i><b>${r.hc>=0?"▲ ":"▼ "}${Math.abs(r.hc)}</b><small>klikk ${r.hc>=0?"opp":"ned"} · ${(r.hm*u).toFixed(2)}${ul}</small></div>
 <div class="t w"><i>Vind</i><b>${r.wc?(r.wm>0?"▶ ":"◀ ")+Math.abs(r.wc):"0"}</b><small>klikk ${r.wm>0?"H":"V"} · ${fmm(r.cm)} mm</small></div>
 <div class="t"><i>Fart</i><b>${Math.round(p.v)}</b><small>m/s · ${b.bw?Math.round(.5*b.bw/1000*p.v*p.v):"–"} J</small></div>
 <div class="t w"><i>Spinndrift · ikkje i vind</i><b>${sg!=null?(sk?(sc>0?"◀ ":"▶ ")+sk:"0"):"–"}</b><small>${sg!=null?"klikk "+(sc>0?"V":"H")+" · "+fmm(sc)+" mm drift":"treng stigning og kulemål"}</small></div></div>${ch}`;
 $("pr").textContent="Predikert på "+D+" m: høgde "+sgn(r.hc)+", vind "+sgn(r.wc)+". Skyt, og logg det du faktisk trong.";
-$("kl").textContent=f.n?"Lært frå "+f.n+" loggføring"+(f.n>1?"ar":"")+": V0 "+f.v0.toFixed(0)+" m/s (oppgitt "+a.bal.v0+")"+(f.bcFit?", BC "+f.bc.toFixed(3):"")+(f.wf!==1?", vindfaktor "+f.wf.toFixed(2):""):"Ingen loggføringar for denne kombinasjonen enno.";
+$("kl").innerHTML=calInfo(g,a,f);evoR();
 if($("tb").open)$("tbc").innerHTML="<table><tr><th>m</th><th>Høgde</th><th>Vind</th>"+(sg!=null?"<th>Spinn</th>":"")+"<th>m/s</th><th>J</th></tr>"+m.o.filter(q=>q.d%25==0).map(q=>{const z=cr(q);return`<tr><td>${q.d}</td><td>${sgn(z.hc)}<div class="mu">${(z.hm*u).toFixed(2)}${ul}</div></td><td>${z.wc?Math.abs(z.wc)+(z.wm>0?" H":" V"):"0"}</td>${sg!=null?"<td>"+fmm(spc(q))+" mm</td>":""}<td>${Math.round(q.v)}</td><td>${b.bw?Math.round(.5*b.bw/1000*q.v*q.v):"–"}</td></tr>`}).join("")+"</table>"}
 function fill(){if(!LR)return;CX.kh=String(LR.hc);CX.kw=String(LR.wc);sv();upd()}
-function logCal(){const g=getG(CX.r),a=getA(CX.a),D=num(CX.kd,0),hs=String(CX.kh).trim(),ws=String(CX.kw).trim();if(!g||!a)return;if(!(D>0)||(hs===""&&ws===""))return msg("Fyll inn avstand og minst éin faktisk klikkverdi.");
-const e=calcEnv(),clk=clkMil(balOf(g,a)),hv=hs===""?null:num(hs,0),wv=ws===""?null:num(ws,0);
-S.cal.push({id:uid(),date:today(),rifle:g.name,ammo:a.name,dist:D,h:hv,wc:wv,hm:hv==null?null:hv*clk,wm:wv==null?null:wv*clk,T:e.T,P:e.P,hum:e.hum,w:e.w,c:e.c,phi:num(CX.phi,0)});CX.kh="";CX.kw="";sv();upd();msg("Logga i D.O.P.E.-lista. Kalkulatoren lærer av treffet.")}
+/* ---- Aktiv kombinasjon, status, skuddteljar, pussing (øvst; synleg òg i feltmodus) ---- */
+function fillSel(id,list,cur){const el=$(id),sig=list.map(x=>x.id+"|"+x.name).join("\n")+"#"+cur;if(el.dataset.sig===sig)return;el.dataset.sig=sig;
+  el.innerHTML=list.length?list.map(x=>`<option value="${esc(x.id)}"${x.id==cur?" selected":""}>${esc(x.name)}</option>`).join(""):'<option value="">(ingen)</option>'}
+function hdr(g,a){
+  const f=fitFor(g,a),x=shotIdx(),mg=S.migration;let b="";
+  if(mg&&!mg.seen){const un=mg.calUnres||mg.sessUnres;
+    b=`<div class="pn"><h2>Oppgradert til mk13</h2><div class="mu">Data frå ${esc(mg.from)} er migrerte (éin gong): ${mg.rifles} våpen, ${mg.ammo} ammo, ${mg.sessions} økter og ${mg.calOk} kalibreringar fordelte på ${mg.profiles} kombinasjonsprofil${mg.profiles==1?"":"ar"}.${un?` <b style="color:var(--wn)">Uavklart: ${pl(mg.sessUnres,"økt","økter")} og ${pl(mg.calUnres,"kalibrering","kalibreringar")} – sjå Økter og D.O.P.E.</b>`:""} Rå kopi av dei gamle dataa ligg lagra i nettlesaren.</div><div class="r2" style="margin-top:8px"><button onclick="dlBak()">Last ned gammal kopi</button><button class="p" onclick="mgOk()">Greitt</button></div></div>`}
+  else if(!S.rifles.length||!S.ammo.length)b='<div class="pn"><h2>Kom i gang</h2><div class="mu">Legg inn eit våpen og ei ammunisjon under Utstyr (trykk Rediger). Kalibreringar og kalkulator høyrer til kombinasjonen. Du kan òg importere ei sikkerheitskopi nedst.</div></div>';
+  $("imp").innerHTML=b;
+  let h;
+  if(!g&&!a)h='<div class="mu">Ingen utstyr valt. Legg til våpen og ammunisjon under Utstyr.</div>';
+  else{const cs=g&&a?x.C[pkey(g.id,a.id)]:null,mi=mInfo(g),
+    bd=!g||!a?"":!okA(a)?'<span class="bd o">○ Manglar V0/BC på ammunisjonen</span>':f.n?`<span class="bd ok">● Kalibrert – ${f.n} registrering${f.n>1?"ar":""}</span>`:'<span class="bd o">○ Ikkje kalibrert – brukar oppgitte verdiar</span>';
+    h=`<div class="mu">Aktiv kombinasjon</div><div class="an"><b>${g?esc(g.name):"–"}</b><span> + </span><b>${a?esc(a.name):"–"}</b></div>${bd}`+(g&&a?`<div class="mu" style="margin-top:6px">${cs?cs.sh:0} skudd i ${pl(cs?cs.se:0,"økt","økter")} med kombinasjonen</div>`:"")+(mi?`<div style="margin-top:8px"><div class="mh"><span class="mu">Pussing</span><b class="${mi.cls}">${mTxt(mi)}</b></div>${mBar(mi)}<div class="mu">${mSub(mi)}</div></div>`:"")}
+  $("act").innerHTML=h;fillSel("sg",S.rifles,CX.r);fillSel("sa",S.ammo,CX.a)}
+function mgOk(){S.migration.seen=true;save();upd()}
+/* ---- Oversikt: skudd per våpen, ammo og kombinasjon ---- */
+function ov(){if(!$("ov").open)return;const x=shotIdx(),cur=pkey(CX.r,CX.a);
+  const row=(l,sh,se,ex,mx,clk)=>`<div class="ovr${clk?" c":""}"${clk?` onclick="${clk}"`:""}><div class="mh"><span>${l}</span><b>${sh} <span class="mu">skudd</span></b></div><div class="bar"><i style="width:${Math.max(sh?2:0,sh/mx*100).toFixed(0)}%"></i></div><div class="mu">${pl(se,"økt","økter")}${ex?" · "+ex:""}</div></div>`;
+  const sec=(t,rows)=>`<h2 style="margin-top:12px">${t}</h2>`+(rows||'<div class="mu">Ingenting enno.</div>');
+  const mxOf=o=>Math.max(1,...Object.keys(o).map(k=>o[k].sh));
+  const gone=(o,list)=>Object.keys(o).filter(k=>!list.some(y=>y.id===k));
+  const rr=S.rifles.map(g=>{const s=x.R[g.id]||{sh:0,se:0},mi=mInfo(g);return row(esc(g.name),s.sh,s.se,mi?"pussing: "+mTxt(mi):"",mxOf(x.R))}).concat(gone(x.R,S.rifles).map(k=>row(esc((x.R[k].nm||"?")+" (sletta)"),x.R[k].sh,x.R[k].se,"",mxOf(x.R)))).join("");
+  const aa=S.ammo.map(a=>{const s=x.A[a.id]||{sh:0,se:0};return row(esc(a.name),s.sh,s.se,"",mxOf(x.A))}).concat(gone(x.A,S.ammo).map(k=>row(esc((x.A[k].nm||"?")+" (sletta)"),x.A[k].sh,x.A[k].se,"",mxOf(x.A)))).join("");
+  const ks=Object.keys(x.C);Object.keys(S.profiles).forEach(k=>{if(S.profiles[k].cal.length&&ks.indexOf(k)<0)ks.push(k)});
+  const cm=ks.map(k=>{const p=S.profiles[k],s=x.C[k]||{sh:0,se:0},nm=p?eqLabel(p.rifleId,p.rifleName,S.rifles)+" + "+eqLabel(p.ammoId,p.ammoName,S.ammo):(x.C[k].nm||[]).join(" + "),
+    rid=k.split("::")[0],aid=k.split("::")[1],ok=getG(rid)&&getA(aid),nc=p?p.cal.length:0;
+    return row(esc(nm)+(k==cur?' <span class="bd ok">aktiv</span>':""),s.sh,s.se,pl(nc,"kalibrering","kalibreringar"),mxOf(x.C),ok?`useCombo(${jsq(rid)},${jsq(aid)})`:"")}).join("");
+  $("ovc").innerHTML=`<div class="mu" style="margin-top:6px">Totalt <b style="color:var(--ink)">${x.tot}</b> skudd i ${pl(x.se,"økt","økter")}${x.none?" ("+x.none+" utan utstyr)":""}. Trykk ei kombinasjon for å gjere ho aktiv.</div>`+sec("Våpen",rr)+sec("Ammunisjon",aa)+sec("Kombinasjonar",cm)}
+/* ---- Oppgitt vs. kalibrert ---- */
+function calInfo(g,a,f){const gv=num(a.bal.v0,0),gb=num(a.bal.bc,0),n=f.n;
+  const st=n?`<div class="bd ok">● Kalibrert – ${n} registrering${n>1?"ar":""} (${f.nh} høgde, ${f.nw} vind)</div>`:'<div class="bd o">○ Ikkje kalibrert – kalkulatoren brukar oppgitte verdiar</div>';
+  const row=(l,og,kal,chg,why)=>`<tr><td>${l}</td><td>${og}</td><td>${n?kal+(chg?"":' <span class="mu">uendra'+(why?" · "+why:"")+"</span>"):"–"}</td></tr>`;
+  const dv=f.v0-gv;
+  return st+`<table style="margin-top:8px"><tr><th></th><th>Oppgitt</th><th>Kalibrert</th></tr>`+
+   row("V0 (m/s)",gv,f.v0.toFixed(1)+(Math.abs(dv)>1e-6?` <span class="mu">(${dv>0?"+":""}${dv.toFixed(1)})</span>`:""),Math.abs(dv)>1e-6,f.nh?"":"treng høgdelogg")+
+   row("BC ("+esc(a.bal.model||"G7")+")",gb,f.bc.toFixed(3),f.bcFit&&Math.abs(f.bc-gb)>1e-9,f.bcFit?"":"treng ≥3 høgdelogg på ulike avstandar")+
+   row("Vindfaktor","1.00",f.wf.toFixed(2),f.nw>0&&f.wf!==1,f.nw?"":"treng ≥2 vindlogg")+"</table>"}
+function evoR(){const d=$("evd");if(!d.open)return;const g=getG(CX.r),a=getA(CX.a);if(!g||!okA(a)){$("evo").innerHTML="";return}
+  const rows=fitHist(g,a);
+  $("evo").innerHTML=(rows.length?`<table><tr><th>#</th><th>Dato</th><th>Avst.</th><th>V0</th><th>BC</th><th>Vind×</th></tr><tr><td>0</td><td>Oppgitt</td><td></td><td>${num(a.bal.v0,0)}</td><td>${num(a.bal.bc,0)}</td><td>1.00</td></tr>`+rows.map((q,i)=>`<tr><td>${i+1}</td><td>${esc(q.c.date)}</td><td>${q.c.dist} m</td><td>${q.r.v0.toFixed(1)}</td><td>${q.r.bc.toFixed(3)}</td><td>${q.r.wf.toFixed(2)}</td></tr>`).join("")+"</table>":'<div class="mu" style="margin-top:6px">Ingen kalibreringar for denne kombinasjonen enno.</div>')}
+/* ---- Kalibrering: lagrast på den aktive kombinasjonen sin profil, og berre der ---- */
+function logCal(){const g=getG(CX.r),a=getA(CX.a),D=num(CX.kd,0),hs=String(CX.kh).trim(),ws=String(CX.kw).trim();
+  if(!g||!a)return msg("Vel våpen og ammunisjon først.");
+  if(!(D>0)||(hs===""&&ws===""))return msg("Fyll inn avstand og minst éin faktisk klikkverdi.");
+  const e=calcEnv(),clk=clkMil(balOf(g,a)),hv=hs===""?null:num(hs,0),wv=ws===""?null:num(ws,0),p=getProf(g.id,a.id);
+  p.cal.push({id:uid(),date:today(),rifleId:g.id,ammoId:a.id,rifle:g.name,ammo:a.name,dist:D,h:hv,wc:wv,hm:hv==null?null:hv*clk,wm:wv==null?null:wv*clk,clk:clk,T:e.T,P:e.P,hum:e.hum,w:e.w,c:e.c,phi:num(CX.phi,0),ph:LR?LR.hc:null,pw:LR?LR.wc:null});
+  delete FC[p.key];CX.kh="";CX.kw="";sv();upd();msg("Logga for "+g.name+" + "+a.name+". Kalkulatoren lærer berre for denne kombinasjonen.")}
+function rmCal(k,id){const p=S.profiles[k];if(!p)return;if(!confirm("Fjerne denne kalibreringa? Kalkulatoren reknar då ut lærte verdiar på nytt utan ho."))return;
+  p.cal=p.cal.filter(c=>c.id!==id);delete FC[k];save();upd()}
+function clrProf(k){const p=S.profiles[k];if(!p||!p.cal.length)return;
+  if(!confirm("Slette ALLE "+p.cal.length+" kalibreringar for denne kombinasjonen?\n\nKalkulatoren går då tilbake til oppgitte verdiar. Øktene blir ikkje rørt."))return;
+  p.cal=[];delete FC[k];save();upd()}
+function assign(i){const c=S.unassigned[i];if(!c)return;const r=$("uar"+i).value,a=$("uaa"+i).value;if(!r||!a)return msg("Vel både våpen og ammunisjon.");
+  const g=getG(r),m=getA(a);c.rifleId=r;c.ammoId=a;c.rifle=g.name;c.ammo=m.name;delete c.unres;getProf(r,a).cal.push(c);S.unassigned.splice(i,1);FC={};save();upd();msg("Tilordna til "+g.name+" + "+m.name+".")}
+function rmUn(i){if(!confirm("Slette denne uavklarte registreringa?"))return;S.unassigned.splice(i,1);save();upd()}
+/* ---- D.O.P.E.: kalibreringar gruppert etter kombinasjon ---- */
+function entTxt(c){return[c.h!=null?"høgde "+sgn(c.h):"",c.wc!=null?"vind "+sgn(c.wc):"",c.T!=null?c.T+" °C":"",c.P?Math.round(c.P)+" hPa":"",c.hum?Math.round(c.hum)+" % fukt":"",c.w?c.w+" m/s kl "+c.c:"",c.phi?"helling "+c.phi+"°":"",(c.ph!=null||c.pw!=null)?"predikert "+(c.ph!=null?sgn(c.ph):"–")+" / "+(c.pw!=null?sgn(c.pw):"–"):""].filter(Boolean).join(" · ")}
+function dp(){const cur=pkey(CX.r,CX.a),last=p=>p.cal.reduce((m,c)=>String(c.date)>m?String(c.date):m,"");
+  const ks=Object.keys(S.profiles).filter(k=>S.profiles[k].cal.length||k==cur&&S.profiles[k]);
+  ks.sort((x,y)=>(y==cur)-(x==cur)||last(S.profiles[y]).localeCompare(last(S.profiles[x])));
+  let h=ks.map(k=>{const p=S.profiles[k],act=k==cur,n=p.cal.length,ok=getG(p.rifleId)&&getA(p.ammoId),
+    nm=eqLabel(p.rifleId,p.rifleName,S.rifles)+" + "+eqLabel(p.ammoId,p.ammoName,S.ammo);
+    return`<div class="dg"><div class="dgh"><div><b>${esc(nm)}</b>${act?' <span class="bd ok">aktiv</span>':""}<div class="mu">${n} registrering${n==1?"":"ar"}${n?" · sist "+esc(last(p)):""}</div></div>${!act&&ok?`<button onclick="useCombo(${jsq(p.rifleId)},${jsq(p.ammoId)})">Bruk</button>`:""}</div>`+
+    (n?p.cal.map((c,i)=>[c,i]).sort((x,y)=>String(y[0].date).localeCompare(String(x[0].date))||y[1]-x[1]).map(q=>{const c=q[0];return`<div class="ent"><div><b>${esc(c.date)}</b> · ${c.dist} m<div class="mu">${esc(entTxt(c))}</div></div><button onclick="rmCal(${jsq(k)},${jsq(c.id)})">×</button></div>`}).join("")+`<button class="d" style="width:100%;margin-top:8px" onclick="clrProf(${jsq(k)})">Slett alle for kombinasjonen</button>`:'<div class="mu" style="margin-top:6px">Ingen kalibreringar for denne kombinasjonen enno.</div>')+"</div>"}).join("");
+  if(S.unassigned.length){const opt=(l,cur)=>'<option value="">Vel…</option>'+l.map(x=>`<option value="${esc(x.id)}"${x.id===cur?" selected":""}>${esc(x.name)}</option>`).join("");
+    h+=`<div class="dg" style="border-color:var(--wn)"><b style="color:var(--wn)">Uavklarte registreringar (${S.unassigned.length})</b><div class="mu">Frå mk12c. Namnet kunne ikkje knytast eintydig til eitt våpen og éi ammo. Vel kva dei høyrer til, så lærer kalkulatoren av dei for den kombinasjonen. Eller slett.</div>`+
+    S.unassigned.map((c,i)=>`<div class="ua"><b>${esc(c.date)}</b> · ${c.dist} m<div class="mu">«${esc(c.rifle||"–")}» + «${esc(c.ammo||"–")}» · ${esc(entTxt(c))}</div><div class="r2"><select id="uar${i}">${opt(S.rifles,c.rifleId)}</select><select id="uaa${i}">${opt(S.ammo,c.ammoId)}</select></div><div class="r2" style="margin-top:6px"><button class="p" onclick="assign(${i})">Tilordne</button><button onclick="rmUn(${i})">Slett</button></div></div>`).join("")+"</div>"}
+  $("dpc").innerHTML=h||'<div class="mu">Ingen loggføringar enno.</div>'}
+/* ---- Eksport / import (JSON). Eldre sikkerheitskopiar går gjennom same migrering som ved oppstart. ---- */
+function dl(name,text){const b=new Blob([text],{type:"application/json"}),a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},1500)}
+function dlBak(){const r=localStorage.getItem(KEY_BAK);if(!r)return msg("Fann ingen gammal kopi.");dl("dopevault-mk12c-kopi-"+today()+".json",r)}
+function b2d(b){return new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result);r.readAsDataURL(b)})}
+function expFile(){const o=JSON.parse(JSON.stringify(S));o.images={};
+  Promise.all(S.docs.map(d=>idb("readonly",q=>q.get(d.id)).then(b=>b?b2d(b):null).then(u=>{if(u)o.images[d.id]=u}).catch(()=>{}))).then(()=>{dl("dopevault-"+today()+".json",JSON.stringify(o));msg("Sikkerheitskopi laga ("+Object.keys(o.images).length+" bilete).")})}
 function ex(){$("tx").value=JSON.stringify(S);$("tx").select()}
-function im(){try{const d=JSON.parse($("tx").value);if(!Array.isArray(d.sessions))throw 1;const imgs=d.images||{};delete d.images;if(!confirm("Erstatte lagra data i denne fila med innlimt tekst?"))return;localStorage.setItem(KEY,JSON.stringify(d));S=ld();Object.keys(imgs).forEach(id=>idb("readwrite",q=>q.put(d2b(imgs[id]),id)).catch(()=>{}));CX=Object.assign(CX,S.calcIn);fitFor.k=null;sv();upd();msg("Importert.")}catch(e){msg("Teksten ser ikkje ut som ei DopeVault-sikkerheitskopi.")}}
-function dp(){const g={};S.cal.forEach(c=>{const k=c.rifle+" + "+c.ammo;(g[k]=g[k]||[]).push(c)});const ks=Object.keys(g);$("dpc").innerHTML=ks.length?ks.map(k=>`<h2 style="margin-top:10px">${esc(k)}</h2>`+g[k].sort((a,b)=>b.date.localeCompare(a.date)).map(c=>`<div style="display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:6px"><div><b>${esc(c.date)}</b> · ${c.dist} m<div class="mu">${[c.h!=null?"høgde "+sgn(c.h):"",c.wc!=null?"vind "+sgn(c.wc):"",c.T+" °C",c.w?c.w+" m/s kl "+c.c:""].filter(Boolean).join(" · ")}</div></div><button onclick="rmCal('${c.id}')">×</button></div>`).join("")).join(""):'<div class="mu">Ingen loggføringar enno.</div>'}
-function rmCal(id){if(!confirm("Fjerne denne loggføringa? Kalkulatoren lærer då ikkje lenger av ho."))return;S.cal=S.cal.filter(c=>c.id!==id);fitFor.k=null;sv();upd()}
+function applyImport(d,src){
+  if(!d||typeof d!=="object"||Array.isArray(d)||!Array.isArray(d.sessions))return msg("Dette ser ikkje ut som ei DopeVault-sikkerheitskopi.");
+  if(!confirm("Erstatte ALLE lagra data i appen med innhaldet frå "+src+"?\n\nNoverande data blir lagra som reservekopi først."))return;
+  const imgs=d.images||{};delete d.images;
+  try{const cur=localStorage.getItem(KEY);if(cur)localStorage.setItem(KEY_IMP,cur)}catch(e){}
+  const n=d.dataVersion>=DV?normalize(d):migrate(d,"import frå eldre sikkerheitskopi");
+  try{localStorage.setItem(KEY,JSON.stringify(n))}catch(e){return msg("Klarte ikkje å lagre importen. Ingenting er endra.")}
+  LOCK=false;S=n;FC={};EV={k:"",rows:[]};
+  Object.keys(imgs).forEach(id=>idb("readwrite",q=>q.put(d2b(imgs[id]),id)).catch(()=>{}));
+  CX=Object.assign(CX,S.calcIn);fix();sv();upd();msg("Importert.")}
+function im(){let d;try{d=JSON.parse($("tx").value)}catch(e){return msg("Teksten ser ikkje ut som ei DopeVault-sikkerheitskopi.")}applyImport(d,"innlimt tekst")}
+function impFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{let d;try{d=JSON.parse(r.result)}catch(e){return msg("Fila er ikkje gyldig JSON.")}applyImport(d,"fila «"+f.name+"»")};r.readAsText(f);inp.value=""}
+
 function dd(n){CX.kd=String(Math.max(1,num(CX.kd,100)+n));sv();upd()}
 function wl(){try{if(CX.fm&&navigator.wakeLock)navigator.wakeLock.request("screen")}catch(e){}}
 function fm(){document.body.classList.toggle("fm");CX.fm=document.body.classList.contains("fm")?"1":"";sv();wl();window.scrollTo(0,0)}
 
-const TYPES={jaktfelt:"NJFF Jaktfeltcup (6 hold × 5)",jfute:"NJFF Jaktfelt ute (6×5)",dfs:"DFS Jegerklasse (3+3+3+6)",baneskyting:"DFS Baneskyting (5+5+5+10+10)",felt:"DFS Feltskyting (5×6)",jf3:"DFS Jegerklasse felt (3×6)",jf5:"DFS Jegerklasse felt (5×3)",trening:"Fri trening"},PT={jaktfelt:1,jfute:1,felt:1,jf3:1,jf5:1},INN={jf3:1,jf5:1},DEC={dfs:1,baneskyting:1},KINDS={trening:"Trening",cup:"Cup",stevne:"Stevne"},HOLD=["Due","Rådyrbukk","Tiur","Kråke","Rype","Elgkalv"],HN={jfute:[6,5],felt:[5,6],jf3:[3,6],jf5:[5,3]};
+/* ---- Økter ---- */
 let SK="cup",SC=null,EI=null,BIG=null;
 const dc=v=>v.toFixed(1).replace(".",","),rawS=s=>s.shots.reduce((a,x)=>a+x,0),pts=(x,t)=>INN[t]?(x>0?1:0):PT[t]?x:Math.floor(x+1e-9),tot=s=>s.shots.reduce((a,x)=>a+pts(x,s.type),0),inr=s=>s.shots.filter(x=>PT[s.type]?x===(INN[s.type]?2:5):x>=10.5).length,tbv=s=>s.type=="jaktfelt"?num(s.skille,0):(INN[s.type]||DEC[s.type])?inr(s):0,ftot=s=>Math.round(tot(s)),gs=id=>S.sessions.filter(s=>s.id===id)[0];
 const lay=s=>s.type=="jaktfelt"?HOLD.map((n,i)=>({n:5,t:"Hold "+(i+1)+" · "+n})):s.type=="dfs"?[3,3,3,6].map((n,i)=>({n,t:"Runde "+(i+1)})):s.type=="baneskyting"?[5,5,5,10,10].map((n,i)=>({n,t:"Serie "+(i+1)})):HN[s.type]?Array.from({length:HN[s.type][0]},(_,i)=>({n:HN[s.type][1],t:"Hold "+(i+1)})):s.type=="trening"?TRL(s):[{n:0,t:"Skudd"}];
@@ -163,20 +444,40 @@ function tab(t){["calc","ses","me"].forEach(k=>{$("v-"+k).hidden=k!=t;$("t-"+k).
 function grp(s){let p=0;return lay(s).map(g=>{const sh=g.n?s.shots.slice(p,p+g.n):s.shots.slice(p),b=p;p+=g.n;let c=sh.map((x,j)=>`<button class="chip${b+j==EI?" sel":""}" onclick="pk(${b+j})">${INN[s.type]?(x==2?"1•":x):PT[s.type]?x:x.toFixed(1)}</button>`).join("");for(let k=sh.length;k<g.n;k++)c+='<span class="chip m">·</span>';return`<div class="g"><div class="mu">${g.t} <b style="color:var(--ink)">${sh.length?sh.reduce((a,x)=>a+pts(x,s.type),0)+(PT[s.type]?"":' <span class="mu" style="font-weight:400">('+dc(sh.reduce((a,x)=>a+x,0))+")</span>"):"–"}</b></div><div class="sc">${c}</div></div>`}).join("")}
 function cupS(){return[...new Set(S.sessions.map(s=>s.cup).filter(Boolean))].map(c=>{const r={};S.sessions.filter(s=>s.cup===c&&s.shots.length&&"12345".includes(s.round||"x")).sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>{if(!r[s.round])r[s.round]=s});const sc=Object.keys(r).map(k=>({k,v:tot(r[k]),t:tbv(r[k])})).sort((a,b)=>b.v-a.v||b.t-a.t),top=sc.slice(0,3);return`<div class="pn"><h2>${esc(c)}</h2>${sc.map(x=>`<div style="display:flex;justify-content:space-between"><span>${x.k}/5 ${top.includes(x)?"✓":""}</span><span>${x.v} · tillegg ${x.t}</span></div>`).join("")}<b style="color:var(--ac)">3 beste: ${top.reduce((a,x)=>a+x.v,0)} · tillegg ${top.reduce((a,x)=>a+x.t,0)}</b></div>`}).join("")}
 function ses(){const s=SC&&gs(SC);$("v-ses").innerHTML=s?sedit(s):slist()}
-function slist(){const a=S.sessions.filter(s=>s.kind===SK).sort((x,y)=>y.date.localeCompare(x.date));return`<div class="tabs">${Object.entries(KINDS).map(k=>`<button class="${k[0]==SK?"on":""}" onclick="SK='${k[0]}';ses()">${k[1]}</button>`).join("")}</div><button class="p" style="width:100%;margin-bottom:12px" onclick="ns()">+ Ny økt</button>`+(SK=="cup"?cupS():"")+(a.length?a.map(s=>`<div class="pn" onclick="SC='${s.id}';EI=null;ses()" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><div><b>${s.date}</b>${s.match?" · "+esc(s.match):""}<div class="mu">${TYPES[s.type]}${s.rifle?", "+esc(s.rifle):""}${s.cup?", "+esc(s.cup)+(s.round?" "+s.round:""):""}</div><div class="mu">${s.shots.length} skudd${s.rank?", plass "+esc(s.rank):""}</div></div><div style="text-align:right"><b style="font-size:1.8rem;color:var(--ac)">${ftot(s)}</b>${PT[s.type]?"":'<div class="mu">('+dc(rawS(s))+")</div>"}</div></div>`).join(""):'<div class="pn mu">Ingen økter her enno.</div>')}
-function ns(){const l=S.sessions.filter(s=>s.kind===SK).pop()||{},s={id:uid(),kind:SK,date:today(),type:l.type||(SK=="trening"?"trening":"jaktfelt"),place:l.place||"",rifle:l.rifle||"",ammo:l.ammo||"",cup:SK=="cup"?l.cup||"":"",round:"",match:"",rank:"",note:"",shots:[]};S.sessions.push(s);save();SC=s.id;EI=null;ses();window.scrollTo(0,0)}
+
+function slist(){const a=S.sessions.filter(s=>s.kind===SK&&sfp(s)).sort((x,y)=>y.date.localeCompare(x.date));return`<div class="tabs">${Object.entries(KINDS).map(k=>`<button class="${k[0]==SK?"on":""}" onclick="SK='${k[0]}';ses()">${k[1]}</button>`).join("")}</div><button class="p" style="width:100%;margin-bottom:12px" onclick="ns()">+ Ny økt</button><div class="r2" style="margin-bottom:10px">${sfSel("r")}${sfSel("a")}</div>${sfInfo()}`+(SK=="cup"?cupS():"")+(a.length?a.map(s=>`<div class="pn" onclick="SC='${s.id}';EI=null;ses()" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><div><b>${s.date}</b>${s.match?" · "+esc(s.match):""}<div class="mu">${TYPES[s.type]}${eqL(s)?", "+esc(eqL(s)):""}${s.cup?", "+esc(s.cup)+(s.round?" "+s.round:""):""}</div><div class="mu">${s.shots.length} skudd${s.rank?", plass "+esc(s.rank):""}</div></div><div style="text-align:right"><b style="font-size:1.8rem;color:var(--ac)">${ftot(s)}</b>${PT[s.type]?"":'<div class="mu">('+dc(rawS(s))+")</div>"}</div></div>`).join(""):'<div class="pn mu">Ingen økter her enno.</div>')}
+/* ---- Økter: filter og utstyrsval via ID ---- */
+let SF={r:"",a:""};   // filter i øktlista. Påverkar IKKJE aktiv kalkulatorkombinasjon.
+const sfp=s=>(!SF.r||(SF.r=="-"?!s.rifleId:s.rifleId===SF.r))&&(!SF.a||(SF.a=="-"?!s.ammoId:s.ammoId===SF.a));
+function sfSel(t){const list=t=="r"?S.rifles:S.ammo,k=t=="r"?"rifleId":"ammoId",nk=t=="r"?"rifle":"ammo",gone={};
+  S.sessions.forEach(s=>{if(s[k]&&!list.some(x=>x.id===s[k]))gone[s[k]]=s[nk]||"?"});
+  const o=[["","Alle"]].concat(list.map(x=>[x.id,x.name]),Object.keys(gone).map(i=>[i,gone[i]+" (sletta)"]),[["-","Utan / uavklart"]]);
+  return`<label>${t=="r"?"Våpen":"Ammunisjon"}<select onchange="SF.${t}=this.value;ses()">${o.map(x=>`<option value="${esc(x[0])}"${x[0]===SF[t]?" selected":""}>${esc(x[1])}</option>`).join("")}</select></label>`}
+function sfInfo(){if(!SF.r&&!SF.a)return"";const a=S.sessions.filter(s=>s.shots.length&&sfp(s));
+  return`<div class="mu" style="margin:-4px 0 10px">Filter: ${pl(a.length,"økt","økter")} og ${a.reduce((n,s)=>n+s.shots.length,0)} skudd totalt (alle kategoriar). Lista under viser berre vald kategori.</div>`}
+function eqOpts(list,id,name){const o=[["","–"]].concat(list.map(x=>[x.id,esc(x.name)]));if(id&&!list.some(x=>x.id===id))o.push([id,esc((name||"?")+" (sletta)")]);return o}
+function eqWarn(s){const w=[];if(!s.rifleId&&s.rifle)w.push("våpen «"+s.rifle+"»");if(!s.ammoId&&s.ammo)w.push("ammo «"+s.ammo+"»");
+  return w.length?'<div class="mu" style="color:var(--wn);margin-top:6px">Uavklart frå mk12c: '+esc(w.join(" og "))+'. Vel rett utstyr over.</div>':""}
+/* Ny økt: aktiv kombinasjon frå Utstyr er førehandsvald (kan endrast på økta) */
+function ns(){const l=S.sessions.filter(s=>s.kind===SK).pop()||{},rid=getG(CX.r)?CX.r:(l.rifleId||""),aid=getA(CX.a)?CX.a:(l.ammoId||""),
+  s={id:uid(),kind:SK,date:today(),type:l.type||(SK=="trening"?"trening":"jaktfelt"),place:l.place||"",rifleId:rid,ammoId:aid,rifle:(getG(rid)||{}).name||"",ammo:(getA(aid)||{}).name||"",cup:SK=="cup"?l.cup||"":"",round:"",match:"",rank:"",note:"",shots:[]};
+  S.sessions.push(s);save();SC=s.id;EI=null;ses();window.scrollTo(0,0)}
+function sf(k,v){const s=gs(SC);s[k]=v;
+  if(k=="rifleId"){const g=getG(v);if(g)s.rifle=g.name;else if(!v)s.rifle=""}
+  if(k=="ammoId"){const a=getA(v);if(a)s.ammo=a.name;else if(!v)s.ammo=""}
+  if(k=="kind")SK=v;if(k=="type")EI=null;save();if(k=="kind"||k=="type"||k=="round"||k=="rifleId"||k=="ammoId")ses()}
+
 function sbtn(fn,t){return PT[t]?`<div class="hud" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><button onclick="${fn}(0)">Bom 0</button><button class="p" onclick="${fn}(${INN[t]?1:3})">Treff</button><button class="p" onclick="${fn}(${INN[t]?2:5})">Inner</button></div>`:`<div class="r2" style="margin-top:8px"><input id="sv" type="number" step=".1" min="0" max="10.9" inputmode="decimal" placeholder="t.d. 10.4"><button class="p" onclick="${fn}(num($('sv').value,-1))">Legg til</button></div>`}
 function sedit(s){const o=(a,v)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]==v?" selected":""}>${x[1]}</option>`).join(""),I=(k,l,t)=>`<label>${l}<input ${t||""} value="${esc(s[k])}" onchange="sf('${k}',this.value)"></label>`,SE=(k,l,a)=>`<label>${l}<select onchange="sf('${k}',this.value)">${o(a,s[k])}</select></label>`,n=s.shots.length;
 let h=`<button onclick="SC=null;ses()">← Økter</button><div class="pn" style="margin-top:10px">`+I("date","Dato",'type="date"')+R2(SE("kind","Kategori",Object.entries(KINDS)),SE("type","Type",Object.entries(TYPES)));
 if(s.kind=="cup")h+=R2(I("cup","Cup"),SE("round","Runde",[["","–"],["1","1/5"],["2","2/5"],["3","3/5"],["4","4/5"],["5","5/5"],["F","Finale"]]));
 if(s.kind!="trening")h+=R2(I("match","Stevne / arrangør"),I("rank","Plassering"));
-h+=R2(I("place","Stad"),I("dist","Avstand (m)"))+R2(SE("rifle","Våpen",[["","–"]].concat(S.rifles.map(g=>[g.name,esc(g.name)]))),SE("ammo","Ammo",[["","–"]].concat(S.ammo.map(a=>[a.name,esc(a.name)]))))+R2(I("temp","Temp °C"),I("wind","Vind"))+`<label>Notat<textarea rows="2" onchange="sf('note',this.value)">${esc(s.note)}</textarea></label></div><div class="pn"><h2>Skudd</h2>`;
+h+=R2(I("place","Stad"),I("dist","Avstand (m)"))+R2(SE("rifleId","Våpen",eqOpts(S.rifles,s.rifleId,s.rifle)),SE("ammoId","Ammo",eqOpts(S.ammo,s.ammoId,s.ammo)))+eqWarn(s)+R2(I("temp","Temp °C"),I("wind","Vind"))+`<label>Notat<textarea rows="2" onchange="sf('note',this.value)">${esc(s.note)}</textarea></label></div><div class="pn"><h2>Skudd</h2>`;
 if(EI!==null&&EI<n)h+=`<div class="mu">Rett skudd ${EI+1}</div>`+sbtn("sS",s.type)+'<div class="r2" style="margin-top:8px"><button onclick="EI=null;ses()">Avbryt</button><button onclick="rs()">Fjern skuddet</button></div>';
 else if(cap(s)&&n>=cap(s))h+='<div class="mu">Alle skudd er registrerte. Trykk på eit skudd for å rette det.</div>';else h+=sbtn("aS",s.type);
 if(s.type=="trening")h+='<button style="width:100%;margin-top:8px" onclick="nsk()">+ Ny skive</button>';h+=grp(s)+`<div class="hud" style="margin-top:8px"><div class="t"><i>Sum${PT[s.type]?"":" "+dc(rawS(s))}</i><b>${ftot(s)}</b><small>${n} skudd</small></div><div class="t w"><i>${PT[s.type]?"Inner":"Innertiarar (10,5+)"}</i><b>${inr(s)}</b></div></div>`;
 if(s.type=="jaktfelt")h+=`<label>Skille (0–25)<input type="number" value="${esc(s.skille)}" onchange="sf('skille',this.value)"></label>`;
 return h+'<div class="r2" style="margin-top:10px"><button onclick="us()">Angre siste</button><button onclick="ds()">Slett økt</button></div></div>'}
-function sf(k,v){const s=gs(SC);s[k]=v;if(k=="kind")SK=v;if(k=="type")EI=null;save();if(k=="kind"||k=="type"||k=="round")ses()}
 function aS(v){if(!(v>=0&&v<=10.9))return msg("Skriv inn ein verdi mellom 0 og 10,9.");gs(SC).shots.push(Math.round(v*10)/10);save();ses()}
 function sS(v){if(!(v>=0&&v<=10.9))return msg("Skriv inn ein verdi mellom 0 og 10,9.");gs(SC).shots[EI]=Math.round(v*10)/10;EI=null;save();ses()}
 function rs(){gs(SC).shots.splice(EI,1);EI=null;save();ses()}
@@ -192,7 +493,9 @@ function addDoc(i){const f=i.files[0];if(!f)return;const kind=$("dt").value,id=u
 function rd(){if(!confirm("Slette dokumentet?"))return;const id=BIG;S.docs=S.docs.filter(d=>d.id!==id);save();BIG=null;idb("readwrite",q=>q.delete(id)).catch(()=>{});me()}
 function me(){const v=$("v-me");v.innerHTML='<div class="pn"><h2>Skyttarinfo</h2>'+[["name","Namn"],["id","SkytterID"],["lag","Skyttarlag"]].map(x=>`<label>${x[1]}<input value="${esc(S.me[x[0]])}" onchange="S.me.${x[0]}=this.value.trim();save()"></label>`).join("")+`</div><div class="pn"><h2>Legg til dokument</h2><label>Type<select id="dt">${["Våpenkort","Medlemskort","Kursbevis","Jegeravgift","Anna"].map(t=>"<option>"+t+"</option>").join("")}</select></label><label>Tittel (valfritt)<input id="dn"></label><label>Gyldig til (valfritt)<input id="dx" type="date"></label><label>Bilde<input type="file" accept="image/*" onchange="addDoc(this)"></label></div>`+(S.docs.length?S.docs.map(d=>`<div class="pn" style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="BIG='${d.id}';me()"><img data-d="${d.id}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;background:#050d17"><div><b>${esc(d.title)}</b><div class="mu">${esc(d.kind)}</div><div class="mu">${exi(d)}</div></div></div>`).join(""):'<div class="pn mu">Ingen dokument enno.</div>');
 const d=BIG&&S.docs.filter(x=>x.id==BIG)[0];if(d)v.innerHTML+=`<div style="position:fixed;inset:0;background:#000e;z-index:12;overflow:auto;padding:14px;text-align:center"><img data-d="${d.id}" alt="" style="max-width:100%;max-height:70vh;border-radius:8px"><h2>${esc(d.title)}</h2><div class="mu">${esc(d.kind)} · ${exi(d)}</div><div class="r2" style="max-width:400px;margin:10px auto"><button onclick="BIG=null;me()">Lukk</button><button onclick="rd()">Slett</button></div></div>`;thumbs()}
+
 if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // be nettlesaren om å ikkje rydde bort data
 if(CX.fm){document.body.classList.add("fm");wl()}
-upd();
+fix();upd();
 </script></body></html>

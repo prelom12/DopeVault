@@ -1,24 +1,43 @@
 {
+  "id": "./",
   "name": "DopeVault Cockpit",
   "short_name": "DopeVault",
+  "description": "Skuddlogg og ballistikkalkulator",
+  "lang": "nn",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
   "background_color": "#050b14",
   "theme_color": "#050b14",
+  "categories": [
+    "sports",
+    "utilities"
+  ],
   "icons": [
     {
-      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23050b14'/%3E%3Ccircle cx='96' cy='96' r='62' fill='none' stroke='%2338e8ff' stroke-width='8'/%3E%3Ctext x='96' y='114' text-anchor='middle' font-family='system-ui,sans-serif' font-size='56' font-weight='800' fill='%2338e8ff'%3EDV%3C/text%3E%3C/svg%3E",
+      "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     },
     {
       "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%23050b14'/%3E%3Ccircle cx='256' cy='256' r='165' fill='none' stroke='%2338e8ff' stroke-width='20'/%3E%3Ctext x='256' y='302' text-anchor='middle' font-family='system-ui,sans-serif' font-size='148' font-weight='800' fill='%2338e8ff'%3EDV%3C/text%3E%3C/svg%3E",
-      "sizes": "512x512",
+      "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "purpose": "any"
     }
   ]
 }
