@@ -559,34 +559,47 @@ function ktGo(){const o=KT,pick=o.ser.filter((x,i)=>o.sel[i]);if(!pick.length)re
    Føreset X/Y i mm frå skivesenter, +X = høgre, +Y = opp. ES = største avstand senter–senter. */
 /* Skivegeometri (mm). r10 = radius til ytterkant av tiaren, step = avstand mellom ringane, black = svart t.o.m. ring.
    Kongsberg reknar desimalar frå avstanden til kulesenter: innanfor tiaren 10 + (1 − d/(r10 + kaliber/2)). */
-const TGT={15:{r10:1,step:4.5,black:7,name:"DFS 15 m"}};
-const KC=["#38e8ff","#46f08a","#ffc247","#ff6b5b","#c38bff","#ff9ad5"];
-function ktView(s){const k=s.kt;if(!k||!Array.isArray(k.series))return"";const P=[];
-  k.series.forEach((x,si)=>(x.shots||[]).forEach(q=>{if(ktOk(q)&&q.x!=null&&q.y!=null)P.push({x:+q.x,y:+q.y,si})}));
-  if(!P.length)return"";
-  const n=P.length,mx=P.reduce((a,p)=>a+p.x,0)/n,my=P.reduce((a,p)=>a+p.y,0)/n;let es=0;
+const TGT={15:{r10:1,step:4.5,black:7,name:"DFS 15 m"},
+  100:{r10:30,step:30,ri:15,black:7,name:"DFS 100 m"},200:{r10:50,step:50,ri:25,black:7,name:"DFS 200 m"},300:{r10:75,step:75,ri:37.5,black:7,name:"DFS 300 m"}};
+const KC=["#38e8ff","#46f08a","#ffc247","#ff6b5b","#c38bff","#ff9ad5"],KS={};   // KS: vald serie per økt (-1 = alle)
+function ktSel(id,i){KS[id]=i;ses()}
+function gst(P){const n=P.length,mx=P.reduce((a,p)=>a+p.x,0)/n,my=P.reduce((a,p)=>a+p.y,0)/n;let es=0;
   for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)es=Math.max(es,Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y));
-  const mr=P.reduce((a,p)=>a+Math.hypot(p.x-mx,p.y-my),0)/n,sd=f=>n>1?Math.sqrt(P.reduce((a,p)=>a+f(p)*f(p),0)/(n-1)):0,sx=sd(p=>p.x-mx),sy=sd(p=>p.y-my);
+  const sd=f=>n>1?Math.sqrt(P.reduce((a,p)=>a+f(p)*f(p),0)/(n-1)):0;
+  return{n,mx,my,es,mr:P.reduce((a,p)=>a+Math.hypot(p.x-mx,p.y-my),0)/n,sx:sd(p=>p.x-mx),sy:sd(p=>p.y-my)}}
+function ktView(s){const k=s.kt;if(!k||!Array.isArray(k.series))return"";const A=[];
+  k.series.forEach((x,si)=>(x.shots||[]).forEach(q=>{if(ktOk(q)&&q.x!=null&&q.y!=null)A.push({x:+q.x,y:+q.y,si})}));
+  if(!A.length)return"";
+  const ns=k.series.length,sel=ns>1&&KS[s.id]>=0&&KS[s.id]<ns?KS[s.id]:-1,P=sel<0?A:A.filter(p=>p.si===sel);
   const vis=Object.keys(k.visuals||{}).map(i=>k.visuals[i])[0]||{},gau=num(vis.Gauge,5.6),D=num(s.dist,0)||num(vis.NormalDistance,0);
   const T=TGT[Math.round(D)]||null,rv=v=>T.r10+(10-v)*T.step,f3=v=>v.toFixed(3);
-  const R0=Math.max(2,...P.map(p=>Math.hypot(p.x,p.y)))+gau/2+.5,R=T?Math.max(R0+.5,rv(9)+.6):R0,w=R/160;let rg="",ro="";
+  // Skalaen følgjer ALLE treff, så biletet står i ro når du byter serie
+  const R0=Math.max(2,...A.map(p=>Math.hypot(p.x,p.y)))+gau/2+.5,R=T?Math.max(R0+.5,rv(9)+T.step*.13):R0,w=R/160;let rg="",ro="";
   if(T){rg+=`<circle r="${f3(rv(1))}" fill="#dfe7ec"/><circle r="${f3(rv(T.black))}" fill="#03070d"/>`;
     for(let v=10;v>=1;v--){const r=rv(v),ib=v>=T.black;if(r>R*1.5)break;
       ro+=`<circle r="${f3(r)}" fill="none" stroke="${ib?"#9fb6c6":"#30404c"}" stroke-opacity=".75" stroke-width="${f3(w*(v==10?1.5:1))}"/>`;
-      if(v<10){const lx=(r+rv(v+1))/2;if(lx<R-w)ro+=`<text x="${f3(lx)}" y="0" font-size="${f3(Math.min(T.step*.42,R/9))}" fill="${ib?"#7f97a8":"#30404c"}" text-anchor="middle" dominant-baseline="central" font-weight="700">${v}</text>`}}}
+      if(v<10){const lx=(r+rv(v+1))/2;if(lx<R-w)ro+=`<text x="${f3(lx)}" y="0" font-size="${f3(Math.min(T.step*.42,R/9))}" fill="${ib?"#7f97a8":"#30404c"}" text-anchor="middle" dominant-baseline="central" font-weight="700">${v}</text>`}}
+    if(T.ri)ro+=`<circle r="${f3(T.ri)}" fill="none" stroke="#9fb6c6" stroke-opacity=".6" stroke-width="${f3(w)}" stroke-dasharray="${f3(R/60)}"/>`}
   else{const st=[.5,1,2,2.5,5,10,20,25,50,100].find(v=>R/v<=6)||100;for(let r=st;r<=R+1e-9;r+=st)rg+=`<circle r="${r}" fill="none" stroke="#1d3d5c" stroke-width="${w}"/>`}
-  const c=R/14;
-  const svg=`<svg viewBox="${f3(-R)} ${f3(-R)} ${f3(2*R)} ${f3(2*R)}" style="width:100%;max-width:380px;display:block;margin:6px auto;background:${T?"#03070d":"#050d17"};border-radius:50%">${rg}<path d="M${f3(-R)} 0H${f3(R)}M0 ${f3(-R)}V${f3(R)}" stroke="#2b5575" stroke-width="${w}" stroke-dasharray="${f3(R/40)}"/>`+
-    P.map(p=>`<circle cx="${p.x}" cy="${-p.y}" r="${gau/2}" fill="${KC[p.si%6]}" fill-opacity=".4" stroke="${KC[p.si%6]}" stroke-width="${w}"/>`).join("")+
-    ro+`<path d="M${f3(mx-c)} ${f3(-my)}H${f3(mx+c)}M${f3(mx)} ${f3(-my-c)}V${f3(-my+c)}" stroke="#fff" stroke-width="${w*2}"/></svg>`;
+  const c=R/14,hole=(p,on)=>on?`<circle cx="${p.x}" cy="${-p.y}" r="${gau/2}" fill="${KC[p.si%6]}" fill-opacity=".45" stroke="${KC[p.si%6]}" stroke-width="${f3(w)}"/>`
+    :`<circle cx="${p.x}" cy="${-p.y}" r="${gau/2}" fill="#7b9bb5" fill-opacity=".1" stroke="#7b9bb5" stroke-opacity=".35" stroke-width="${f3(w)}"/>`;
+  const G=P.length?gst(P):null;
+  const svg=`<svg viewBox="${f3(-R)} ${f3(-R)} ${f3(2*R)} ${f3(2*R)}" style="width:100%;max-width:380px;display:block;margin:6px auto;background:${T?"#03070d":"#050d17"};border-radius:50%">${rg}<path d="M${f3(-R)} 0H${f3(R)}M0 ${f3(-R)}V${f3(R)}" stroke="#2b5575" stroke-width="${f3(w)}" stroke-dasharray="${f3(R/40)}"/>`+
+    (sel<0?"":A.filter(p=>p.si!==sel).map(p=>hole(p,0)).join(""))+P.map(p=>hole(p,1)).join("")+ro+
+    (G?`<path d="M${f3(G.mx-c)} ${f3(-G.my)}H${f3(G.mx+c)}M${f3(G.mx)} ${f3(-G.my-c)}V${f3(-G.my+c)}" stroke="#fff" stroke-width="${f3(w*2)}"/>`:"")+"</svg>";
   const hv=(v,p,q)=>Math.abs(v)<.05?"0":dc(Math.abs(v))+" mm "+(v>0?p:q),ml=v=>D?" · "+(v/D).toFixed(2).replace(".",",")+" MIL":"";
-  const g=getG(s.rifleId),clk=clkMil(balOf(g,null));let ck="";
-  if(D){const wc=Math.round(-mx/D/clk),hc=Math.round(-my/D/clk);
-    ck=`<div class="mh" style="margin-top:10px"><span class="mu">Klikkforslag til senter (${D} m, ${esc(UNITS.find(u=>u[0]==balOf(g,null).unit)[1])})</span><b>${hc?Math.abs(hc)+(hc>0?" opp":" ned"):"0"} · ${wc?Math.abs(wc)+(wc>0?" H":" V"):"0"}</b></div>`}
-  const leg=k.series.map((x,i)=>`<span style="color:${KC[i%6]}">●</span> ${esc(x.name||"Serie "+(i+1))}`).join("&nbsp; ");
-  return`<div class="pn"><h2>Treffbilete <span class="kb">KT</span></h2>${svg}<div class="mu" style="text-align:center">${leg}</div>
-<table style="margin-top:8px"><tr><td>Middeltreffpunkt</td><td>${hv(mx,"H","V")} · ${hv(my,"opp","ned")}</td></tr><tr><td>Gruppe (ES)</td><td>${dc(es)} mm${ml(es)}</td></tr><tr><td>Snittradius</td><td>${dc(mr)} mm${ml(mr)}</td></tr><tr><td>SD side / høgde</td><td>${dc(sx)} / ${dc(sy)} mm</td></tr></table>${ck}
-<div class="mu" style="margin-top:6px">${n} skudd. ${T?T.name+"-skive: tiar Ø "+String(T.r10*2).replace(".",",")+" mm, "+String(T.step).replace(".",",")+" mm mellom ringane.":"Mål i mm frå skivesenter."} Kvitt kryss = middeltreffpunkt.</div></div>`}
+  const g=getG(s.rifleId),b=balOf(g,null),clk=clkMil(b),uL=(UNITS.find(u=>u[0]==b.unit)||UNITS[0])[1];
+  const kl=G0=>{const wc=Math.round(-G0.mx/D/clk),hc=Math.round(-G0.my/D/clk);return(hc?Math.abs(hc)+(hc>0?" opp":" ned"):"0")+" · "+(wc?Math.abs(wc)+(wc>0?" H":" V"):"0")};
+  const chips=ns>1?`<div class="sc" style="justify-content:center">`+[[-1,"Alle","var(--ink)"]].concat(k.series.map((x,i)=>[i,"S"+(i+1),KC[i%6]])).map(q=>
+    `<button class="chip${q[0]===sel?" sel":""}" title="${esc(q[0]<0?"Alle seriar":k.series[q[0]].name||"")}" onclick="ktSel('${s.id}',${q[0]})"><span style="color:${q[2]}">●</span> ${q[1]}</button>`).join("")+"</div>":"";
+  const sname=sel<0?(ns>1?"Alle seriar":""):esc(k.series[sel].name||"Serie "+(sel+1));
+  let body=G?`<table style="margin-top:8px"><tr><td>Middeltreffpunkt</td><td>${hv(G.mx,"H","V")} · ${hv(G.my,"opp","ned")}</td></tr><tr><td>Gruppe (ES)</td><td>${dc(G.es)} mm${ml(G.es)}</td></tr><tr><td>Snittradius</td><td>${dc(G.mr)} mm${ml(G.mr)}</td></tr><tr><td>SD side / høgde</td><td>${dc(G.sx)} / ${dc(G.sy)} mm</td></tr></table>`+
+    (D?`<div class="mh" style="margin-top:10px"><span class="mu">Klikkforslag til senter (${D} m, ${esc(uL)})</span><b>${kl(G)}</b></div>`:""):'<div class="mu" style="margin-top:8px">Ingen treff med posisjon i denne serien.</div>';
+  // Utvikling serie for serie – lett å sjå kva ei justering gjorde
+  if(ns>1)body+=`<h2 style="margin-top:14px">Serie for serie</h2><table><tr><th>Serie</th><th>Skudd</th><th>MPI (mm)</th><th>ES</th>${D?"<th>Klikk</th>":""}</tr>`+k.series.map((x,i)=>{const Q=A.filter(p=>p.si===i);if(!Q.length)return"";const z=gst(Q);
+    return`<tr style="cursor:pointer${i===sel?";background:#38e8ff14":""}" onclick="ktSel('${s.id}',${i===sel?-1:i})"><td><span style="color:${KC[i%6]}">●</span> S${i+1}</td><td>${z.n}</td><td>${Math.abs(z.mx)<.05?"0":dc(Math.abs(z.mx))+(z.mx>0?" H":" V")} · ${Math.abs(z.my)<.05?"0":dc(Math.abs(z.my))+(z.my>0?" opp":" ned")}</td><td>${dc(z.es)}</td>${D?"<td>"+kl(z)+"</td>":""}</tr>`}).join("")+"</table>";
+  return`<div class="pn"><h2>Treffbilete <span class="kb">KT</span>${sname?' <span class="mu" style="font-weight:400">· '+sname+"</span>":""}</h2>${chips}${svg}${body}
+<div class="mu" style="margin-top:6px">${G?G.n:0} skudd${sel<0?"":" (andre seriar grå)"}. ${T?T.name+"-skive: tiar Ø "+String(T.r10*2).replace(".",",")+" mm, "+String(T.step).replace(".",",")+" mm mellom ringane"+(T.ri?", innertiar stipla":"")+".":"Mål i mm frå skivesenter."} Kvitt kryss = middeltreffpunkt.</div></div>`}
 
 /* ---- README: trykk på «DopeVault» i headeren ---- */
 const RAW="https://raw.githubusercontent.com/prelom12/DopeVault/main/README.md";let RM=null;

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DopeVault KT-loggar
 // @namespace    dopevault
-// @version      1.0.2
+// @version      1.1.0
 // @homepageURL  https://github.com/prelom12/DopeVault#readme
 // @downloadURL  https://prelom12.github.io/DopeVault/dopevault-kt-loggar.user.js
 // @updateURL    https://prelom12.github.io/DopeVault/dopevault-kt-loggar.user.js
@@ -20,7 +20,7 @@
   /* ---------- Innstillingar ---------- */
   // Ingen personlege data her. Kven du er, vel du i panelet, og valet blir hugsa på eininga.
   // Er det berre éin skyttar som har dukka opp, blir han vald automatisk (kan endrast).
-  var KEY = "dopevault-kt-v1", VER = "1.0.2";
+  var KEY = "dopevault-kt-v1", VER = "1.1.0";
 
   var NativeWS = window.WebSocket;
   if (!NativeWS || NativeWS.__dvkt) return;
@@ -180,6 +180,20 @@
     flash("Ny økt starta. Nullstill skiva før du skyt.");
   }
 
+  // Tøm skyttarlista: fjernar alle andre skyttarar og seriane deira. Deg sjølv og dine seriar blir verande.
+  var armL = 0;
+  function clearList() {
+    if (!armL) { armL = setTimeout(function () { armL = 0; render(); }, 4000); render(); return; }
+    clearTimeout(armL); armL = 0;
+    var keep = [], map = {}, act = {}, seen = {};
+    D.series.forEach(function (s, i) { if (D.me && s.who === D.me) { map[i] = keep.length; keep.push(s); } });
+    Object.keys(D.active).forEach(function (k) { if (map[D.active[k]] != null) act[k] = map[D.active[k]]; });
+    Object.keys(D.ignore).forEach(function (k) { if (!D.me || k.indexOf(D.me + "|") !== 0) delete D.ignore[k]; });
+    if (D.me && D.seen[D.me]) seen[D.me] = D.seen[D.me];
+    D.series = keep; D.active = act; D.seen = seen; saveNow();
+    flash(D.me ? "Lista er tømd. Du er framleis vald." : "Lista er tømd.");
+  }
+
   /* ---------- Skjermlås: hald nettbrettet vaket medan du skyt ---------- */
   function wake() {
     if (!navigator.wakeLock || wl || document.hidden) return;
@@ -201,7 +215,7 @@
     "select,button{width:100%;box-sizing:border-box;font:inherit;border-radius:8px;padding:10px;margin-top:6px;border:1px solid #35503b;background:#131c15;color:#e8f5ea}" +
     ".r{display:flex;gap:6px}" +
     "button.a{background:#3fe06f;color:#03140a;border-color:#3fe06f;font-weight:700}" +
-    "button.w{color:#ff7d66;border-color:#ff7d66}button.w.arm{background:#ff7d66;color:#131c15;font-weight:700}" +
+    "button.w{color:#ff7d66;border-color:#ff7d66}button.arm{background:#ff7d66;border-color:#ff7d66;color:#131c15;font-weight:700}" +
     "#st{margin-top:8px;color:#a6b9a9;font-size:12px}#st b{color:#e8f5ea;font-weight:600}" +
     "#nt{margin-top:6px;color:#3fe06f;font-size:12px}#nt:empty{display:none}";
 
@@ -214,7 +228,7 @@
       "<div class=h id=h><i id=dot></i><b>Dope<span>Vault</span></b><small>KT</small><em id=cnt></em><u id=tg></u></div>" +
       "<div id=b><select id=who></select><div id=st></div>" +
       "<div class=r><button id=dl class=a>Last ned</button><button id=cp>Kopier</button></div>" +
-      "<button id=nw class=w></button><div id=nt></div></div></div>";
+      "<div class=r><button id=tl></button><button id=nw class=w></button></div><div id=nt></div></div></div>";
     document.body.appendChild(host);
     var $ = function (id) { return R.getElementById(id); };
     $("h").onclick = function () { D.min = !D.min; saveNow(); wake(); draw(); };
@@ -222,6 +236,7 @@
     $("dl").onclick = function () { wake(); download(); };
     $("cp").onclick = function () { wake(); copy(); };
     $("nw").onclick = newSession;
+    $("tl").onclick = clearList;
     wake(); draw();
   }
   function flash(t) { note = t; clearTimeout(noteT); noteT = setTimeout(function () { note = ""; render(); }, 4000); render(); }
@@ -258,8 +273,11 @@
     h += "<br>Skjerm: " + (wl ? "halden vaken" : navigator.wakeLock ? "kan sovne (trykk på panelet)" : "kan sovne");
     $("st").innerHTML = h;
     var nw = $("nw");
-    nw.textContent = armT ? "Trykk igjen: tøm og start ny økt" : "Ny økt";
+    nw.textContent = armT ? "Trykk igjen" : "Ny økt";
     nw.className = "w" + (armT ? " arm" : "");
+    var tl = $("tl");
+    tl.textContent = armL ? "Trykk igjen" : "Tøm liste";
+    tl.className = armL ? "arm" : "";
     $("nt").textContent = note;
   }
 

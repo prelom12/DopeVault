@@ -45,8 +45,9 @@ Skyt du på elektroniske skiver frå Kongsberg Targets, kan treffa hentast autom
 
 1. Opne live.kongsbergtargets.com i Firefox, og gå til di eiga skive. Det grøne DopeVault-panelet nede til høgre viser at loggaren er aktiv.
 2. Trykk **Ny økt** i panelet før du startar, og vel deg sjølv i lista om du ikkje alt er valt.
-3. Skyt som vanleg. Kvar gong skiva blir nullstilt, blir serien lagra, og ein ny serie startar.
-4. Trykk **Last ned** (fil) eller **Kopier** (utklippstavle) når du er ferdig.
+3. **Tøm liste** fjernar andre skyttarar frå lista. Deg sjølv og dine seriar blir verande.
+4. Skyt som vanleg. Kvar gong skiva blir nullstilt, blir serien lagra, og ein ny serie startar.
+5. Trykk **Last ned** (fil) eller **Kopier** (utklippstavle) når du er ferdig.
 
 **3. I DopeVault**
 
@@ -54,7 +55,7 @@ Skyt du på elektroniske skiver frå Kongsberg Targets, kan treffa hentast autom
 2. Vel fila, eller lim inn teksten.
 3. Vel seriar, våpen, ammunisjon, kategori, programtype og stad. Alle seriane kan bli éi økt, eller éi økt per serie.
 
-Importerte økter får eit **treffbilete** med middeltreffpunkt, gruppestorleik (største avstand senter–senter), snittradius, standardavvik og klikkforslag for å flytte treffpunktet til senter. På 15 m blir treffa teikna på ei DFS 15 m-skive i rett målestokk (tiar Ø 2 mm, 4,5 mm mellom ringane). Andre avstandar får eit mm-rutenett inntil skivegeometrien er lagt inn.
+Importerte økter får eit **treffbilete** med middeltreffpunkt, gruppestorleik (største avstand senter–senter), snittradius, standardavvik og klikkforslag for å flytte treffpunktet til senter. Treffa blir teikna i rett målestokk på DFS-skiva for avstanden (15, 100, 200 eller 300 m). Andre avstandar får eit mm-rutenett. Har økta fleire seriar, kan du vise éin serie om gongen (dei andre blir grå), og tabellen «Serie for serie» viser korleis middeltreffpunkt og gruppe endra seg mellom seriane.
 
 Loggaren berre les det nettlesaren alt tek imot. Han endrar ingenting på Kongsberg-sida. Han byggjer på eit uoffisielt dataformat, så han kan slutte å virke om Kongsberg endrar sida si.
 
