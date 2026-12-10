@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         DopeVault KT-loggar
 // @namespace    dopevault
-// @version      1.0.1
+// @version      1.0.2
 // @homepageURL  https://github.com/prelom12/DopeVault#readme
 // @downloadURL  https://prelom12.github.io/DopeVault/dopevault-kt-loggar.user.js
 // @updateURL    https://prelom12.github.io/DopeVault/dopevault-kt-loggar.user.js
@@ -18,9 +18,9 @@
   "use strict";
 
   /* ---------- Innstillingar ---------- */
-  var MITT_SKYTTARNR = 3573334;      // DFS SkytterID – truleg same som ShooterNo hos Kongsberg
-  var MITT_NAMN = "Preben Lomheim";  // reserve dersom nummeret ikkje stemmer
-  var KEY = "dopevault-kt-v1", VER = "1.0.1";
+  // Ingen personlege data her. Kven du er, vel du i panelet, og valet blir hugsa på eininga.
+  // Er det berre éin skyttar som har dukka opp, blir han vald automatisk (kan endrast).
+  var KEY = "dopevault-kt-v1", VER = "1.0.2";
 
   var NativeWS = window.WebSocket;
   if (!NativeWS || NativeWS.__dvkt) return;
@@ -100,16 +100,13 @@
     shots.forEach(function (s) { by[s.no] = s; });
     return cur.shots.every(function (a) { var b = by[a.no]; return b && near(a.x, b.x) && near(a.y, b.y); });
   }
-  function isMe(name, no) {
-    return (MITT_SKYTTARNR && +no === +MITT_SKYTTARNR) || (MITT_NAMN && name.toLowerCase() === nn(MITT_NAMN).toLowerCase());
-  }
 
   function onT(t) {
     if (!t || !Array.isArray(t.Shots)) return;
     var name = nn(t.ShooterName), who = t.ShooterNo ? "#" + t.ShooterNo : name;
     if (!who) return;
     D.seen[who] = {name: name, no: t.ShooterNo || null, club: nn(t.ClubName), cls: nn(t.ClassName), target: t.TargetNo, last: Date.now()};
-    if (!D.me && isMe(name, t.ShooterNo)) D.me = who;
+    if (!D.me && Object.keys(D.seen).length === 1) D.me = who;
 
     var ak = who + "|" + t.TargetNo + "|" + (t.SeriesGuid || "-");
     var now = +t.timestamp || Date.now(), shots = order(t.Shots.map(normShot));
