@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DopeVault"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23050b14%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2720%27%20fill%3D%27none%27%20stroke%3D%27%2338e8ff%27%20stroke-width%3D%274%27%2F%3E%3C/svg%3E"><title>DopeVault Cockpit</title>
+<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#050b14"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="DopeVault"><link rel="manifest" href="./manifest.json"><link rel="apple-touch-icon" href="./apple-touch-icon.png"><link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%23050b14%27%2F%3E%3Ccircle%20cx%3D%2732%27%20cy%3D%2732%27%20r%3D%2720%27%20fill%3D%27none%27%20stroke%3D%27%2338e8ff%27%20stroke-width%3D%274%27%2F%3E%3C/svg%3E"><title>DopeVault</title>
 <style>
 :root{--bg:#050b14;--ln:#16304a;--ac:#38e8ff;--ok:#46f08a;--wn:#ffc247;--er:#ff6b5b;--ink:#e8f6ff;--mu:#7b9bb5;color-scheme:dark}html,body{overscroll-behavior-y:contain}button{touch-action:manipulation}
 *{box-sizing:border-box}
@@ -41,9 +41,28 @@ button.d{color:var(--er);border-color:#ff6b5b66}
 .dg{border:1px solid var(--ln);border-radius:12px;padding:10px;margin-top:10px;background:#050d17}.dgh{display:flex;justify-content:space-between;gap:8px;align-items:center}
 .ent{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;margin-top:8px;padding-top:8px;border-top:1px solid var(--ln)}.ua{margin-top:10px;padding-top:10px;border-top:1px solid var(--ln)}
 .ovr{margin-top:8px}.ovr.c{cursor:pointer}
+
+/* ---- Versjon 1.0: header, README, Kongsberg ---- */
+.hb{background:none;border:0;padding:0;margin:0;color:inherit;text-align:left;box-shadow:none}
+.hb:focus-visible{outline:2px solid var(--ac);outline-offset:4px;border-radius:6px}
+.ver{font-size:.82rem;color:var(--mu);margin-top:2px}
+button.gold{display:block;width:100%;margin-bottom:12px;font-weight:800;letter-spacing:.03em;color:#2a1c00;border:1px solid #ffe08a;background:linear-gradient(135deg,#fff3c4 0%,#ffc247 42%,#d8951a 100%);box-shadow:0 0 22px -6px #ffc247,inset 0 1px 0 #fffa}
+button.gold:active{filter:brightness(.92)}
+.gt{color:#ffc247;text-shadow:0 0 12px #ffc24788}
+.kb{display:inline-block;vertical-align:middle;font-size:.68rem;font-weight:800;padding:1px 7px;border-radius:999px;color:#2a1c00;background:linear-gradient(135deg,#fff3c4,#ffc247)}
+.ks{display:flex;gap:10px;align-items:flex-start;padding:9px 0;margin:0;border-top:1px solid var(--ln);color:var(--ink);font-size:.9rem}.ks input{width:auto;margin-top:3px;accent-color:#ffc247}
+.md{font-size:.92rem;line-height:1.55}.md h2{font-size:1.4rem;color:var(--ac);margin:4px 0 10px}.md h3{font-size:1.08rem;color:var(--ac);margin:16px 0 6px}.md h4{font-size:.98rem;color:var(--ink);margin:12px 0 4px}
+.md p{margin:6px 0}.md ul{margin:6px 0;padding-left:20px}.md li{margin:3px 0}.md a{color:var(--ac)}.md hr{border:0;border-top:1px solid var(--ln);margin:14px 0}
+.md code{font-family:ui-monospace,Consolas,monospace;font-size:.85em;color:var(--ok)}.md pre{background:#050d17;border:1px solid var(--ln);border-radius:8px;padding:10px;overflow-x:auto}.md pre code{color:var(--ink)}
+.cols{display:block}.lst{display:block}
+html{background:var(--bg)}.sh{visibility:hidden;transition:transform .25s,visibility 0s .25s}.sh.o{visibility:visible;transition:transform .25s}
+/* Nettbrett og PC */
+@media (min-width:760px){body{font-size:16px}main{max-width:1180px;padding:16px 22px 70px}.sh{max-width:700px}
+  .lst{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:0 12px}#v-me{max-width:760px;margin:0 auto}}
+@media (min-width:980px){.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 14px;align-items:start}}
 </style></head><body><main>
-<div class="pn hero"><div><h1>Dope<b>Vault</b></h1><div class="mu">Cockpit mk13 · ballistikk</div></div><div><div id="st" class="st"></div><button onclick="fm()" style="margin-top:6px">Feltmodus</button></div></div>
-<div class="tabs"><button id="t-calc" class="on" onclick="tab('calc')">Kalkulator</button><button id="t-ses" onclick="tab('ses')">Økter</button><button id="t-me" onclick="tab('me')">Skyttar</button></div><div id="v-calc"><div id="imp"></div><div class="pn act" id="act"></div>
+<div class="pn hero"><div><button class="hb" onclick="readme()" title="Om appen"><h1>Dope<b>Vault</b></h1></button><div class="ver">Versjon 1.0</div></div><div><div id="st" class="st"></div><button onclick="fm()" style="margin-top:6px">Feltmodus</button></div></div>
+<div class="tabs"><button id="t-calc" class="on" onclick="tab('calc')">Kalkulator</button><button id="t-ses" onclick="tab('ses')">Økter</button><button id="t-me" onclick="tab('me')">Skyttar</button></div><div id="v-calc"><div id="imp"></div><div class="cols"><div><div class="pn act" id="act"></div>
 <div class="pn nf"><h2>Utstyr</h2>
 <svg id="rf" viewBox="20 36 1020 240" fill="#2f6f93" style="filter:drop-shadow(0 0 6px #38e8ff55)"><path d="M33 150L140 142L225 138L258 139Q276 142 290 152L335 132L362 128V138L336 166L320 178L306 204L290 228Q276 244 262 243Q246 238 240 233L130 233L50 238Q33 238 33 224Z"/><path d="M330 128H800Q814 130 812 142L806 154L740 157L600 158L430 160L345 170Z"/><rect x="116" y="238" width="12" height="22" rx="2"/><rect x="150" y="238" width="18" height="10" rx="2"/><rect x="766" y="154" width="7" height="13" rx="2"/><path d="M584 112L1030 116V126L584 131Z"/><rect x="1000" y="103" width="8" height="14" rx="1"/><rect x="362" y="106" width="222" height="32" rx="4"/><rect x="368" y="102" width="72" height="18" rx="5"/><circle cx="375" cy="114" r="7"/><path d="M440 122L420 146" stroke="#2f6f93" stroke-width="7" stroke-linecap="round"/><circle cx="418" cy="150" r="10"/><path d="M338 172Q336 198 360 198Q388 198 388 172" fill="none" stroke="#2f6f93" stroke-width="5"/><path d="M360 174L355 190" stroke="#2f6f93" stroke-width="5" stroke-linecap="round"/><rect x="330" y="60" width="68" height="42" rx="7"/><rect x="396" y="68" width="170" height="24" rx="3"/><path d="M560 70L690 60Q702 60 702 72V90Q702 100 690 100L560 90Z"/><rect x="484" y="46" width="28" height="24" rx="7"/><rect x="418" y="90" width="26" height="20" rx="3"/><rect x="546" y="90" width="26" height="20" rx="3"/><g fill="none" stroke="#0b1a2b" stroke-width="3"><path d="M448 114H500M398 62V100M560 70V90M418 100H444M546 100H572M490 58H506"/><circle cx="418" cy="150" r="4"/></g><path d="M703 64V96" stroke="#38e8ff" stroke-width="3" opacity=".85"/></svg>
 <div class="r2"><label>Aktivt våpen<select id="sg" onchange="pickEq('r',this.value)"></select></label><label>Aktiv ammunisjon<select id="sa" onchange="pickEq('a',this.value)"></select></label></div>
@@ -55,15 +74,15 @@ button.d{color:var(--er);border-color:#ff6b5b66}
 <g id="ar" transform="rotate(90 100 100)"><line x1="100" y1="16" x2="100" y2="74" stroke-width="2.5"/><path d="M92 66l8 15 8-15z"/><circle cx="100" cy="14" r="9" fill="#050b14" stroke-width="2.5"/></g></svg>
 <div id="cw"></div></div>
 <div class="pn"><h2>Forhold</h2><div id="sl"></div><div class="fo" style="grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px"><button onclick="dd(-10)">−10</button><button onclick="dd(-1)">−1</button><button onclick="dd(1)">+1</button><button onclick="dd(10)">+10</button></div>
-<details><summary>Lufttrykk, fukt, moh (valfritt)</summary><div class="r2"><label>hPa<input id="P" type="number" inputmode="decimal" oninput="inp(this)"></label><label>Fukt %<input id="H" type="number" inputmode="decimal" oninput="inp(this)"></label></div><label>Moh<input id="A" type="number" inputmode="decimal" oninput="inp(this)"></label></details></div>
+<details><summary>Lufttrykk, fukt, moh (valfritt)</summary><div class="r2"><label>hPa<input id="P" type="number" inputmode="decimal" oninput="inp(this)"></label><label>Fukt %<input id="H" type="number" inputmode="decimal" oninput="inp(this)"></label></div><label>Moh<input id="A" type="number" inputmode="decimal" oninput="inp(this)"></label></details></div></div><div>
 <div class="pn" id="out"></div>
 <div class="pn"><h2>Kalibrering – lær kalkulatoren</h2><div class="mu" id="pr"></div>
 <div class="r2"><label>Faktisk høgde (klikk, + opp)<input id="kh" type="number" inputmode="numeric" oninput="inp(this)"></label><label>Faktisk vind (klikk, + H)<input id="kw" type="number" inputmode="numeric" oninput="inp(this)"></label></div>
 <div class="r2" style="margin-top:10px"><button onclick="fill()">Bruk predikert</button><button class="p" onclick="logCal()">Logg treff</button></div><div id="kl" style="margin-top:10px"></div><details id="evd" ontoggle="evoR()" style="margin-top:8px"><summary>Utvikling: oppgitt → kalibrert</summary><div id="evo"></div></details></div>
 <details class="pn nf" id="dpd" open><summary>D.O.P.E. – kalibreringar per kombinasjon</summary><div class="mu" style="margin:6px 0">Kalibreringar frå «Logg treff», gruppert etter våpen + ammunisjon. Trykk × for å fjerne ei som er feil.</div><div id="dpc"></div></details>
 <details class="pn" id="tb" ontoggle="upd()"><summary>Klikktabell 25–600 m</summary><div id="tbc"></div></details>
-<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Data ligg lokalt i nettlesaren/appen på denne eininga. Filen tek med dokumentbileta. Eldre mk11/mk12c-kopiar kan importerast og blir migrerte automatisk. Import erstattar alt, men dine noverande data blir lagra som reservekopi først.</div><div class="r2"><button onclick="expFile()">Last ned fil</button><button onclick="$('impf').click()">Importer fil</button></div><input id="impf" type="file" accept=".json,application/json" hidden onchange="impFile(this)"><textarea id="tx" rows="4" style="margin-top:8px" placeholder="Tekst-eksport / innliming"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis som tekst</button><button class="p" onclick="im()">Importer tekst</button></div><div class="mu" style="margin-top:8px">Versjon: DopeVault mk13 · dataVersion 13</div></details>
-</div><div id="v-ses" hidden></div><div id="v-me" hidden></div></main><div class="sh" id="sh"></div><div id="ts"></div>
+<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Data ligg lokalt i nettlesaren/appen på denne eininga. Filen tek med dokumentbileta. Eldre mk11/mk12c-kopiar kan importerast og blir migrerte automatisk. Import erstattar alt, men dine noverande data blir lagra som reservekopi først.</div><div class="r2"><button onclick="expFile()">Last ned fil</button><button onclick="$('impf').click()">Importer fil</button></div><input id="impf" type="file" accept=".json,application/json" hidden onchange="impFile(this)"><textarea id="tx" rows="4" style="margin-top:8px" placeholder="Tekst-eksport / innliming"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis som tekst</button><button class="p" onclick="im()">Importer tekst</button></div><div class="mu" style="margin-top:8px">DopeVault versjon 1.0 · dataformat 13</div></details>
+</div></div></div><div id="v-ses" hidden></div><div id="v-me" hidden></div></main><div class="sh" id="sh"></div><div id="ts"></div>
 <script>
 /* =====================================================================
    DATAMODELL – DopeVault mk13 (dataVersion 13)
@@ -97,7 +116,7 @@ button.d{color:var(--er);border-color:#ff6b5b66}
 const KEY="skuddlogg-v1",                 // same nøkkel som mk11/mk12c – data blir migrerte på staden
 KEY_BAK="skuddlogg-v1-pre-mk13",          // rå kopi av mk12c-data, skriven éin gong FØR migrering
 KEY_IMP="skuddlogg-v1-pre-import",        // rå kopi av data rett før ein import erstattar dei
-DV=13,VER="mk13",$=i=>document.getElementById(i);
+DV=13,VER="1.0",$=i=>document.getElementById(i);
 const UNITS=[["mil","0,1 MIL"],["mil05","0,05 MIL"],["mil2","0,2 MIL"],["moa","¼ MOA"],["moa8","⅛ MOA"],["moa2","½ MOA"],["moa1","1 MOA"]],TOP=["name","kal","sikte","note"];
 function msg(t){const e=$("ts");e.textContent=t;e.style.display="block";clearTimeout(msg.t);msg.t=setTimeout(()=>e.style.display="none",3500)}
 const esc=t=>String(t==null?"":t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -345,7 +364,7 @@ function fillSel(id,list,cur){const el=$(id),sig=list.map(x=>x.id+"|"+x.name).jo
 function hdr(g,a){
   const f=fitFor(g,a),x=shotIdx(),mg=S.migration;let b="";
   if(mg&&!mg.seen){const un=mg.calUnres||mg.sessUnres;
-    b=`<div class="pn"><h2>Oppgradert til mk13</h2><div class="mu">Data frå ${esc(mg.from)} er migrerte (éin gong): ${mg.rifles} våpen, ${mg.ammo} ammo, ${mg.sessions} økter og ${mg.calOk} kalibreringar fordelte på ${mg.profiles} kombinasjonsprofil${mg.profiles==1?"":"ar"}.${un?` <b style="color:var(--wn)">Uavklart: ${pl(mg.sessUnres,"økt","økter")} og ${pl(mg.calUnres,"kalibrering","kalibreringar")} – sjå Økter og D.O.P.E.</b>`:""} Rå kopi av dei gamle dataa ligg lagra i nettlesaren.</div><div class="r2" style="margin-top:8px"><button onclick="dlBak()">Last ned gammal kopi</button><button class="p" onclick="mgOk()">Greitt</button></div></div>`}
+    b=`<div class="pn"><h2>Data oppgraderte</h2><div class="mu">Data frå ${esc(mg.from)} er migrerte (éin gong): ${mg.rifles} våpen, ${mg.ammo} ammo, ${mg.sessions} økter og ${mg.calOk} kalibreringar fordelte på ${mg.profiles} kombinasjonsprofil${mg.profiles==1?"":"ar"}.${un?` <b style="color:var(--wn)">Uavklart: ${pl(mg.sessUnres,"økt","økter")} og ${pl(mg.calUnres,"kalibrering","kalibreringar")} – sjå Økter og D.O.P.E.</b>`:""} Rå kopi av dei gamle dataa ligg lagra i nettlesaren.</div><div class="r2" style="margin-top:8px"><button onclick="dlBak()">Last ned gammal kopi</button><button class="p" onclick="mgOk()">Greitt</button></div></div>`}
   else if(!S.rifles.length||!S.ammo.length)b='<div class="pn"><h2>Kom i gang</h2><div class="mu">Legg inn eit våpen og ei ammunisjon under Utstyr (trykk Rediger). Kalibreringar og kalkulator høyrer til kombinasjonen. Du kan òg importere ei sikkerheitskopi nedst.</div></div>';
   $("imp").innerHTML=b;
   let h;
@@ -445,7 +464,7 @@ function grp(s){let p=0;return lay(s).map(g=>{const sh=g.n?s.shots.slice(p,p+g.n
 function cupS(){return[...new Set(S.sessions.map(s=>s.cup).filter(Boolean))].map(c=>{const r={};S.sessions.filter(s=>s.cup===c&&s.shots.length&&"12345".includes(s.round||"x")).sort((a,b)=>a.date.localeCompare(b.date)).forEach(s=>{if(!r[s.round])r[s.round]=s});const sc=Object.keys(r).map(k=>({k,v:tot(r[k]),t:tbv(r[k])})).sort((a,b)=>b.v-a.v||b.t-a.t),top=sc.slice(0,3);return`<div class="pn"><h2>${esc(c)}</h2>${sc.map(x=>`<div style="display:flex;justify-content:space-between"><span>${x.k}/5 ${top.includes(x)?"✓":""}</span><span>${x.v} · tillegg ${x.t}</span></div>`).join("")}<b style="color:var(--ac)">3 beste: ${top.reduce((a,x)=>a+x.v,0)} · tillegg ${top.reduce((a,x)=>a+x.t,0)}</b></div>`}).join("")}
 function ses(){const s=SC&&gs(SC);$("v-ses").innerHTML=s?sedit(s):slist()}
 
-function slist(){const a=S.sessions.filter(s=>s.kind===SK&&sfp(s)).sort((x,y)=>y.date.localeCompare(x.date));return`<div class="tabs">${Object.entries(KINDS).map(k=>`<button class="${k[0]==SK?"on":""}" onclick="SK='${k[0]}';ses()">${k[1]}</button>`).join("")}</div><button class="p" style="width:100%;margin-bottom:12px" onclick="ns()">+ Ny økt</button><div class="r2" style="margin-bottom:10px">${sfSel("r")}${sfSel("a")}</div>${sfInfo()}`+(SK=="cup"?cupS():"")+(a.length?a.map(s=>`<div class="pn" onclick="SC='${s.id}';EI=null;ses()" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><div><b>${s.date}</b>${s.match?" · "+esc(s.match):""}<div class="mu">${TYPES[s.type]}${eqL(s)?", "+esc(eqL(s)):""}${s.cup?", "+esc(s.cup)+(s.round?" "+s.round:""):""}</div><div class="mu">${s.shots.length} skudd${s.rank?", plass "+esc(s.rank):""}</div></div><div style="text-align:right"><b style="font-size:1.8rem;color:var(--ac)">${ftot(s)}</b>${PT[s.type]?"":'<div class="mu">('+dc(rawS(s))+")</div>"}</div></div>`).join(""):'<div class="pn mu">Ingen økter her enno.</div>')}
+function slist(){const a=S.sessions.filter(s=>s.kind===SK&&sfp(s)).sort((x,y)=>y.date.localeCompare(x.date));return`<div class="tabs">${Object.entries(KINDS).map(k=>`<button class="${k[0]==SK?"on":""}" onclick="SK='${k[0]}';ses()">${k[1]}</button>`).join("")}</div><button class="p" style="width:100%;margin-bottom:10px" onclick="ns()">+ Ny økt</button><button class="gold" onclick="ktOpen()">✦ Kongsberg import</button><div class="r2" style="margin-bottom:10px">${sfSel("r")}${sfSel("a")}</div>${sfInfo()}`+(SK=="cup"?cupS():"")+(a.length?'<div class="lst">'+a.map(s=>`<div class="pn" onclick="SC='${s.id}';EI=null;ses()" style="cursor:pointer;display:flex;justify-content:space-between;gap:8px"><div><b>${s.date}</b>${s.match?" · "+esc(s.match):""}<div class="mu">${TYPES[s.type]}${eqL(s)?", "+esc(eqL(s)):""}${s.cup?", "+esc(s.cup)+(s.round?" "+s.round:""):""}</div><div class="mu">${s.shots.length} skudd${s.rank?", plass "+esc(s.rank):""}${s.kt?' <span class="kb">KT</span>':""}</div></div><div style="text-align:right"><b style="font-size:1.8rem;color:var(--ac)">${ftot(s)}</b>${PT[s.type]?"":'<div class="mu">('+dc(rawS(s))+")</div>"}</div></div>`).join("")+'</div>':'<div class="pn mu">Ingen økter her enno.</div>')}
 /* ---- Økter: filter og utstyrsval via ID ---- */
 let SF={r:"",a:""};   // filter i øktlista. Påverkar IKKJE aktiv kalkulatorkombinasjon.
 const sfp=s=>(!SF.r||(SF.r=="-"?!s.rifleId:s.rifleId===SF.r))&&(!SF.a||(SF.a=="-"?!s.ammoId:s.ammoId===SF.a));
@@ -469,15 +488,15 @@ function sf(k,v){const s=gs(SC);s[k]=v;
 
 function sbtn(fn,t){return PT[t]?`<div class="hud" style="grid-template-columns:repeat(3,1fr);margin-top:8px"><button onclick="${fn}(0)">Bom 0</button><button class="p" onclick="${fn}(${INN[t]?1:3})">Treff</button><button class="p" onclick="${fn}(${INN[t]?2:5})">Inner</button></div>`:`<div class="r2" style="margin-top:8px"><input id="sv" type="number" step=".1" min="0" max="10.9" inputmode="decimal" placeholder="t.d. 10.4"><button class="p" onclick="${fn}(num($('sv').value,-1))">Legg til</button></div>`}
 function sedit(s){const o=(a,v)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]==v?" selected":""}>${x[1]}</option>`).join(""),I=(k,l,t)=>`<label>${l}<input ${t||""} value="${esc(s[k])}" onchange="sf('${k}',this.value)"></label>`,SE=(k,l,a)=>`<label>${l}<select onchange="sf('${k}',this.value)">${o(a,s[k])}</select></label>`,n=s.shots.length;
-let h=`<button onclick="SC=null;ses()">← Økter</button><div class="pn" style="margin-top:10px">`+I("date","Dato",'type="date"')+R2(SE("kind","Kategori",Object.entries(KINDS)),SE("type","Type",Object.entries(TYPES)));
+let h=`<button onclick="SC=null;ses()">← Økter</button><div class="cols" style="margin-top:10px"><div><div class="pn">`+I("date","Dato",'type="date"')+R2(SE("kind","Kategori",Object.entries(KINDS)),SE("type","Type",Object.entries(TYPES)));
 if(s.kind=="cup")h+=R2(I("cup","Cup"),SE("round","Runde",[["","–"],["1","1/5"],["2","2/5"],["3","3/5"],["4","4/5"],["5","5/5"],["F","Finale"]]));
 if(s.kind!="trening")h+=R2(I("match","Stevne / arrangør"),I("rank","Plassering"));
-h+=R2(I("place","Stad"),I("dist","Avstand (m)"))+R2(SE("rifleId","Våpen",eqOpts(S.rifles,s.rifleId,s.rifle)),SE("ammoId","Ammo",eqOpts(S.ammo,s.ammoId,s.ammo)))+eqWarn(s)+R2(I("temp","Temp °C"),I("wind","Vind"))+`<label>Notat<textarea rows="2" onchange="sf('note',this.value)">${esc(s.note)}</textarea></label></div><div class="pn"><h2>Skudd</h2>`;
+h+=R2(I("place","Stad"),I("dist","Avstand (m)"))+R2(SE("rifleId","Våpen",eqOpts(S.rifles,s.rifleId,s.rifle)),SE("ammoId","Ammo",eqOpts(S.ammo,s.ammoId,s.ammo)))+eqWarn(s)+R2(I("temp","Temp °C"),I("wind","Vind"))+`<label>Notat<textarea rows="2" onchange="sf('note',this.value)">${esc(s.note)}</textarea></label></div>`+ktView(s)+`</div><div><div class="pn"><h2>Skudd</h2>`;
 if(EI!==null&&EI<n)h+=`<div class="mu">Rett skudd ${EI+1}</div>`+sbtn("sS",s.type)+'<div class="r2" style="margin-top:8px"><button onclick="EI=null;ses()">Avbryt</button><button onclick="rs()">Fjern skuddet</button></div>';
 else if(cap(s)&&n>=cap(s))h+='<div class="mu">Alle skudd er registrerte. Trykk på eit skudd for å rette det.</div>';else h+=sbtn("aS",s.type);
 if(s.type=="trening")h+='<button style="width:100%;margin-top:8px" onclick="nsk()">+ Ny skive</button>';h+=grp(s)+`<div class="hud" style="margin-top:8px"><div class="t"><i>Sum${PT[s.type]?"":" "+dc(rawS(s))}</i><b>${ftot(s)}</b><small>${n} skudd</small></div><div class="t w"><i>${PT[s.type]?"Inner":"Innertiarar (10,5+)"}</i><b>${inr(s)}</b></div></div>`;
 if(s.type=="jaktfelt")h+=`<label>Skille (0–25)<input type="number" value="${esc(s.skille)}" onchange="sf('skille',this.value)"></label>`;
-return h+'<div class="r2" style="margin-top:10px"><button onclick="us()">Angre siste</button><button onclick="ds()">Slett økt</button></div></div>'}
+return h+'<div class="r2" style="margin-top:10px"><button onclick="us()">Angre siste</button><button onclick="ds()">Slett økt</button></div></div></div></div>'}
 function aS(v){if(!(v>=0&&v<=10.9))return msg("Skriv inn ein verdi mellom 0 og 10,9.");gs(SC).shots.push(Math.round(v*10)/10);save();ses()}
 function sS(v){if(!(v>=0&&v<=10.9))return msg("Skriv inn ein verdi mellom 0 og 10,9.");gs(SC).shots[EI]=Math.round(v*10)/10;EI=null;save();ses()}
 function rs(){gs(SC).shots.splice(EI,1);EI=null;save();ses()}
@@ -493,6 +512,100 @@ function addDoc(i){const f=i.files[0];if(!f)return;const kind=$("dt").value,id=u
 function rd(){if(!confirm("Slette dokumentet?"))return;const id=BIG;S.docs=S.docs.filter(d=>d.id!==id);save();BIG=null;idb("readwrite",q=>q.delete(id)).catch(()=>{});me()}
 function me(){const v=$("v-me");v.innerHTML='<div class="pn"><h2>Skyttarinfo</h2>'+[["name","Namn"],["id","SkytterID"],["lag","Skyttarlag"]].map(x=>`<label>${x[1]}<input value="${esc(S.me[x[0]])}" onchange="S.me.${x[0]}=this.value.trim();save()"></label>`).join("")+`</div><div class="pn"><h2>Legg til dokument</h2><label>Type<select id="dt">${["Våpenkort","Medlemskort","Kursbevis","Jegeravgift","Anna"].map(t=>"<option>"+t+"</option>").join("")}</select></label><label>Tittel (valfritt)<input id="dn"></label><label>Gyldig til (valfritt)<input id="dx" type="date"></label><label>Bilde<input type="file" accept="image/*" onchange="addDoc(this)"></label></div>`+(S.docs.length?S.docs.map(d=>`<div class="pn" style="display:flex;gap:10px;align-items:center;cursor:pointer" onclick="BIG='${d.id}';me()"><img data-d="${d.id}" alt="" style="width:64px;height:64px;object-fit:cover;border-radius:8px;background:#050d17"><div><b>${esc(d.title)}</b><div class="mu">${esc(d.kind)}</div><div class="mu">${exi(d)}</div></div></div>`).join(""):'<div class="pn mu">Ingen dokument enno.</div>');
 const d=BIG&&S.docs.filter(x=>x.id==BIG)[0];if(d)v.innerHTML+=`<div style="position:fixed;inset:0;background:#000e;z-index:12;overflow:auto;padding:14px;text-align:center"><img data-d="${d.id}" alt="" style="max-width:100%;max-height:70vh;border-radius:8px"><h2>${esc(d.title)}</h2><div class="mu">${esc(d.kind)} · ${exi(d)}</div><div class="r2" style="max-width:400px;margin:10px auto"><button onclick="BIG=null;me()">Lukk</button><button onclick="rd()">Slett</button></div></div>`;thumbs()}
+
+/* =====================================================================
+   KONGSBERG IMPORT – les fil/tekst frå «DopeVault KT-loggar» (format dopevault-kt v1)
+   Kvar serie har skudd med desimalverdi (v), X/Y i mm og tidspunkt. Prøveskudd og
+   strokne skudd blir ikkje telde. Rådata blir lagra i s.kt for treffbilete.
+   ===================================================================== */
+let KT=null;
+const hhmm=ms=>{const d=new Date(ms);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")};
+const ktOk=q=>!q.sighter&&!q.crossed;
+function ktOpen(){KT=null;ktDraw();$("sh").classList.add("o")}
+function ktFile(inp){const f=inp.files[0];if(!f)return;const r=new FileReader();r.onload=()=>ktLoad(r.result);r.readAsText(f)}
+function ktLoad(t){let d;try{d=JSON.parse(t)}catch(e){return msg("Teksten er ikkje gyldig JSON.")}
+  if(!d||d.format!=="dopevault-kt"||!Array.isArray(d.series))return msg("Dette er ikkje ei fil frå KT-loggaren.");
+  const ser=d.series.filter(x=>Array.isArray(x.shots)&&x.shots.length);if(!ser.length)return msg("Fila inneheld ingen skudd.");
+  const done=new Set();S.sessions.forEach(s=>((s.kt&&s.kt.series)||[]).forEach(x=>done.add(x.id)));
+  const v=(d.visuals||{})[ser[0].visual]||{},l=S.sessions[S.sessions.length-1]||{};
+  KT={d,ser,dup:ser.map(x=>done.has(x.id)),date:d.date||today(),kind:ser.some(x=>x.comp)?"stevne":"trening",type:"trening",
+    r:getG(CX.r)?CX.r:"",a:getA(CX.a)?CX.a:"",place:l.place||"",dist:num(v.NormalDistance,0)?String(v.NormalDistance):"",match:"",merge:"1"};
+  KT.sel=KT.dup.map(x=>!x);ktDraw()}
+function ktDraw(){let h='<h2 class="gt">✦ Kongsberg import</h2>';
+  if(!KT)h+=`<div class="mu">Vel fila frå KT-loggaren, eller lim inn teksten frå «Kopier».</div><button class="gold" style="margin-top:10px" onclick="$('ktf').click()">Vel fil</button><input id="ktf" type="file" accept=".json,application/json" hidden onchange="ktFile(this)"><textarea id="ktx" rows="4" placeholder="… eller lim inn her"></textarea><div class="r2" style="margin-top:8px"><button onclick="cl()">Avbryt</button><button class="p" onclick="ktLoad($('ktx').value)">Les inn tekst</button></div>`;
+  else{const o=KT,sh=o.d.shooter||{},opt=(a,v)=>a.map(x=>`<option value="${esc(x[0])}"${x[0]==v?" selected":""}>${esc(x[1])}</option>`).join(""),
+    S2=(k,l,a)=>`<label>${l}<select onchange="KT.${k}=this.value">${opt(a,o[k])}</select></label>`,
+    IN=(k,l,t)=>`<label>${l}<input ${t||""} value="${esc(o[k])}" onchange="KT.${k}=this.value"></label>`;
+    h+=`<div class="mu" style="margin-bottom:6px">${esc(sh.name||"Ukjend skyttar")}${sh.no?" #"+esc(sh.no):""} · ${esc(o.d.date||"")} · ${o.ser.length} serie${o.ser.length==1?"":"r"}</div>`+
+    o.ser.map((x,i)=>`<label class="ks"><input type="checkbox"${o.sel[i]?" checked":""} onchange="KT.sel[${i}]=this.checked"><span><b>Skive ${esc(x.target)} · ${esc(x.name||"Serie")}</b><br><span class="mu">${x.shots.filter(ktOk).length} skudd · ${esc(x.total||"–")}${x.totalInner?" / "+esc(x.totalInner):""} · kl. ${hhmm(x.first)}${o.dup[i]?' · <b style="color:var(--wn)">allereie importert</b>':""}</span></span></label>`).join("")+
+    IN("date","Dato",'type="date"')+R2(S2("kind","Kategori",Object.entries(KINDS)),S2("type","Type",[["trening",TYPES.trening],["dfs",TYPES.dfs],["baneskyting",TYPES.baneskyting]]))+
+    R2(S2("r","Våpen",[["","–"]].concat(S.rifles.map(x=>[x.id,x.name]))),S2("a","Ammunisjon",[["","–"]].concat(S.ammo.map(x=>[x.id,x.name]))))+
+    R2(IN("place","Stad"),IN("dist","Avstand (m)",'inputmode="decimal"'))+IN("match","Stevne / arrangør (valfritt)")+
+    S2("merge","Oppdeling",[["1","Éi økt med alle valde seriar"],["n","Éi økt per serie"]])+
+    `<div class="mu" style="margin-top:8px">Desimalverdiane blir skudda i økta, og X/Y blir lagra til treffbilete. Prøveskudd og strokne skudd blir ikkje telde.</div><button class="gold" style="margin:12px 0 0" onclick="ktGo()">✦ Importer</button><button style="width:100%;margin-top:8px" onclick="ktOpen()">Vel anna fil</button>`}
+  $("sh").innerHTML=h}
+function ktGo(){const o=KT,pick=o.ser.filter((x,i)=>o.sel[i]);if(!pick.length)return msg("Ingen seriar er valde.");
+  const groups=o.merge=="n"?pick.map(x=>[x]):[pick],g=getG(o.r),a=getA(o.a),ids=[];let over=0;
+  groups.forEach(gr=>{const shots=[],cuts=[],vis={};
+    gr.forEach(x=>{x.shots.forEach(q=>{if(ktOk(q)&&q.v!=null)shots.push(q.v)});cuts.push(shots.length);if(o.d.visuals&&o.d.visuals[x.visual])vis[x.visual]=o.d.visuals[x.visual]});cuts.pop();
+    const s={id:uid(),kind:o.kind,date:o.date||today(),type:o.type,place:o.place,dist:o.dist,rifleId:g?g.id:"",ammoId:a?a.id:"",rifle:g?g.name:"",ammo:a?a.name:"",
+      cup:"",round:"",match:o.kind=="trening"?"":o.match,rank:"",note:"",shots,kt:{src:"kongsberg",imported:today(),shooter:o.d.shooter||{},series:gr,visuals:vis}};
+    if(o.type=="trening"&&cuts.length)s.cuts=cuts.filter((c,i)=>c>0&&c!==cuts[i-1]);
+    if(cap(s)&&shots.length>cap(s))over++;S.sessions.push(s);ids.push(s.id)});
+  save();cl();SK=o.kind;SC=ids.length==1?ids[0]:null;EI=null;KT=null;ses();window.scrollTo(0,0);
+  msg("Importert: "+pl(ids.length,"økt","økter")+"."+(over?" Merk: fleire skudd enn programtypen har plass til – vel «Fri trening» for å sjå alle.":""))}
+
+/* ---- Treffbilete for importerte økter ----
+   Føreset X/Y i mm frå skivesenter, +X = høgre, +Y = opp. ES = største avstand senter–senter. */
+/* Skivegeometri (mm). r10 = radius til ytterkant av tiaren, step = avstand mellom ringane, black = svart t.o.m. ring.
+   Kongsberg reknar desimalar frå avstanden til kulesenter: innanfor tiaren 10 + (1 − d/(r10 + kaliber/2)). */
+const TGT={15:{r10:1,step:4.5,black:7,name:"DFS 15 m"}};
+const KC=["#38e8ff","#46f08a","#ffc247","#ff6b5b","#c38bff","#ff9ad5"];
+function ktView(s){const k=s.kt;if(!k||!Array.isArray(k.series))return"";const P=[];
+  k.series.forEach((x,si)=>(x.shots||[]).forEach(q=>{if(ktOk(q)&&q.x!=null&&q.y!=null)P.push({x:+q.x,y:+q.y,si})}));
+  if(!P.length)return"";
+  const n=P.length,mx=P.reduce((a,p)=>a+p.x,0)/n,my=P.reduce((a,p)=>a+p.y,0)/n;let es=0;
+  for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)es=Math.max(es,Math.hypot(P[i].x-P[j].x,P[i].y-P[j].y));
+  const mr=P.reduce((a,p)=>a+Math.hypot(p.x-mx,p.y-my),0)/n,sd=f=>n>1?Math.sqrt(P.reduce((a,p)=>a+f(p)*f(p),0)/(n-1)):0,sx=sd(p=>p.x-mx),sy=sd(p=>p.y-my);
+  const vis=Object.keys(k.visuals||{}).map(i=>k.visuals[i])[0]||{},gau=num(vis.Gauge,5.6),D=num(s.dist,0)||num(vis.NormalDistance,0);
+  const T=TGT[Math.round(D)]||null,rv=v=>T.r10+(10-v)*T.step,f3=v=>v.toFixed(3);
+  const R0=Math.max(2,...P.map(p=>Math.hypot(p.x,p.y)))+gau/2+.5,R=T?Math.max(R0+.5,rv(9)+.6):R0,w=R/160;let rg="",ro="";
+  if(T){rg+=`<circle r="${f3(rv(1))}" fill="#dfe7ec"/><circle r="${f3(rv(T.black))}" fill="#03070d"/>`;
+    for(let v=10;v>=1;v--){const r=rv(v),ib=v>=T.black;if(r>R*1.5)break;
+      ro+=`<circle r="${f3(r)}" fill="none" stroke="${ib?"#9fb6c6":"#30404c"}" stroke-opacity=".75" stroke-width="${f3(w*(v==10?1.5:1))}"/>`;
+      if(v<10){const lx=(r+rv(v+1))/2;if(lx<R-w)ro+=`<text x="${f3(lx)}" y="0" font-size="${f3(Math.min(T.step*.42,R/9))}" fill="${ib?"#7f97a8":"#30404c"}" text-anchor="middle" dominant-baseline="central" font-weight="700">${v}</text>`}}}
+  else{const st=[.5,1,2,2.5,5,10,20,25,50,100].find(v=>R/v<=6)||100;for(let r=st;r<=R+1e-9;r+=st)rg+=`<circle r="${r}" fill="none" stroke="#1d3d5c" stroke-width="${w}"/>`}
+  const c=R/14;
+  const svg=`<svg viewBox="${f3(-R)} ${f3(-R)} ${f3(2*R)} ${f3(2*R)}" style="width:100%;max-width:380px;display:block;margin:6px auto;background:${T?"#03070d":"#050d17"};border-radius:50%">${rg}<path d="M${f3(-R)} 0H${f3(R)}M0 ${f3(-R)}V${f3(R)}" stroke="#2b5575" stroke-width="${w}" stroke-dasharray="${f3(R/40)}"/>`+
+    P.map(p=>`<circle cx="${p.x}" cy="${-p.y}" r="${gau/2}" fill="${KC[p.si%6]}" fill-opacity=".4" stroke="${KC[p.si%6]}" stroke-width="${w}"/>`).join("")+
+    ro+`<path d="M${f3(mx-c)} ${f3(-my)}H${f3(mx+c)}M${f3(mx)} ${f3(-my-c)}V${f3(-my+c)}" stroke="#fff" stroke-width="${w*2}"/></svg>`;
+  const hv=(v,p,q)=>Math.abs(v)<.05?"0":dc(Math.abs(v))+" mm "+(v>0?p:q),ml=v=>D?" · "+(v/D).toFixed(2).replace(".",",")+" MIL":"";
+  const g=getG(s.rifleId),clk=clkMil(balOf(g,null));let ck="";
+  if(D){const wc=Math.round(-mx/D/clk),hc=Math.round(-my/D/clk);
+    ck=`<div class="mh" style="margin-top:10px"><span class="mu">Klikkforslag til senter (${D} m, ${esc(UNITS.find(u=>u[0]==balOf(g,null).unit)[1])})</span><b>${hc?Math.abs(hc)+(hc>0?" opp":" ned"):"0"} · ${wc?Math.abs(wc)+(wc>0?" H":" V"):"0"}</b></div>`}
+  const leg=k.series.map((x,i)=>`<span style="color:${KC[i%6]}">●</span> ${esc(x.name||"Serie "+(i+1))}`).join("&nbsp; ");
+  return`<div class="pn"><h2>Treffbilete <span class="kb">KT</span></h2>${svg}<div class="mu" style="text-align:center">${leg}</div>
+<table style="margin-top:8px"><tr><td>Middeltreffpunkt</td><td>${hv(mx,"H","V")} · ${hv(my,"opp","ned")}</td></tr><tr><td>Gruppe (ES)</td><td>${dc(es)} mm${ml(es)}</td></tr><tr><td>Snittradius</td><td>${dc(mr)} mm${ml(mr)}</td></tr><tr><td>SD side / høgde</td><td>${dc(sx)} / ${dc(sy)} mm</td></tr></table>${ck}
+<div class="mu" style="margin-top:6px">${n} skudd. ${T?T.name+"-skive: tiar Ø "+String(T.r10*2).replace(".",",")+" mm, "+String(T.step).replace(".",",")+" mm mellom ringane.":"Mål i mm frå skivesenter."} Kvitt kryss = middeltreffpunkt.</div></div>`}
+
+/* ---- README: trykk på «DopeVault» i headeren ---- */
+const RAW="https://raw.githubusercontent.com/prelom12/DopeVault/main/README.md";let RM=null;
+function md(t){const inl=x=>esc(x).replace(/`([^`]+)`/g,"<code>$1</code>").replace(/\*\*([^*]+)\*\*/g,"<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|\s)(https?:\/\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>');
+  const L=t.replace(/\r/g,"").split("\n");let h="",i=0,ul=0;const cz=()=>{if(ul){h+="</ul>";ul=0}};
+  while(i<L.length){const l=L[i];let m;
+    if(/^```/.test(l)){cz();const b=[];i++;while(i<L.length&&!/^```/.test(L[i]))b.push(L[i++]);i++;h+="<pre><code>"+esc(b.join("\n"))+"</code></pre>";continue}
+    if(m=/^(#{1,4})\s+(.*)/.exec(l)){cz();const k=m[1].length+1;h+=`<h${k}>${inl(m[2])}</h${k}>`}
+    else if(/^\s*([-*_])(\s*\1){2,}\s*$/.test(l)){cz();h+="<hr>"}
+    else if(m=/^\s*(?:[*-]|\d+\.)\s+(.*)/.exec(l)){if(!ul){h+="<ul>";ul=1}h+="<li>"+inl(m[1])+"</li>"}
+    else if(!l.trim())cz();else{cz();h+="<p>"+inl(l)+"</p>"}
+    i++}
+  cz();return h}
+function readme(){const sh=$("sh"),done=t=>{RM=t;sh.innerHTML='<div class="md">'+md(t)+'</div><button class="p" style="width:100%;margin-top:12px" onclick="cl()">Lukk</button>'};
+  sh.innerHTML='<div class="mu">Hentar README …</div>';sh.classList.add("o");if(RM)return done(RM);
+  const get=u=>fetch(u,{cache:"no-cache"}).then(r=>{if(!r.ok||/html/.test(r.headers.get("content-type")||""))throw 0;return r.text()});
+  get("./README.md").catch(()=>get(RAW)).then(done).catch(()=>{sh.innerHTML='<h2>DopeVault 1.0</h2><div class="mu">Fann ikkje README. Er du utan nett?</div><a href="https://github.com/prelom12/DopeVault#readme" target="_blank" rel="noopener" style="color:var(--ac)">Opne README på GitHub</a><button class="p" style="width:100%;margin-top:12px" onclick="cl()">Lukk</button>'})}
+
 
 if("serviceWorker"in navigator){navigator.serviceWorker.register("./sw.js",{scope:"./"}).catch(()=>{})}
 if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});   // be nettlesaren om å ikkje rydde bort data

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "DopeVault Cockpit",
+  "name": "DopeVault",
   "short_name": "DopeVault",
-  "description": "Skuddlogg og ballistikkalkulator",
+  "description": "Ballistikkalkulator, skuddlogg og skyttarperm",
   "lang": "nn",
   "start_url": "./",
   "scope": "./",

@@ -1,60 +1,101 @@
-# DopeVault Cockpit (mk13)
+# DopeVault
 
-**DopeVault Cockpit** er ein mobilorientert ballistikkalkulator, skuddlogg og skyttarperm bygd som ei sjølvkøyrande Progressive Web App (PWA). Appen er laga for rask bruk på skytebana og i felt, med full støtte for offline-bruk og lokal lagring utan eksterne tenarar.
+**Versjon 1.0** – ballistikkalkulator, skuddlogg og skyttarperm for rifleskyttarar og jegerar.
 
----
+DopeVault er ei sjølvstendig nettapp (PWA) som du installerer på mobil, nettbrett eller PC. Appen fungerer utan nett på skytebana, og alle data ligg lokalt på eininga di. Ingenting blir sendt til eksterne tenarar.
 
-## Hovudfunksjonar
-
-### Kalkulator og ballistikk
-* **Ballistikk-motor:** Støttar G1- og G7-modellar, siktelinje, innskytingsavstand, temperaturjustert utgangsfart ($V_0$), lufttrykk/høgd over havet, luftfukt, helling og spinndrift.
-* **Klikkverdiar:** Støttar `0,1 MIL`, `0,05 MIL`, `0,2 MIL`, samt `¼ MOA`, `⅛ MOA`, `½ MOA` og `1 MOA`.
-* **Interaktivt vindhjul:** Drei hjulet for å velje vindretning etter klokka (1–12) og kombiner med vindstyrke i m/s.
-* **Feltmodus:** Eige forenkla grensesnitt med store tal, raske avstandsknappar (`−10`, `−1`, `+1`, `+10`) og skjerm-våkenhald (`Wake Lock`).
-* **Klikktabell og kulebane:** Visuell kulebanegraf (15–600 m) og klikktabell frå 25 til 600 meter.
-
-### Kalibrering per kombinasjon (D.O.P.E.)
-* **Isolerte profilar:** Kvar kombinasjon av **våpen + ammunisjon** har sin eigen kalibreringsprofil. Logga treff påverkar aldri andre kombinasjonar eller oppgitte grunndata.
-* **Lærande kalibrering:** Logg faktiske klikk i felt eller på bane for å tilpasse $V_0$, ballistisk koeffisient (BC) og vindfaktor, og følg utviklinga frå oppgitt til kalibrert verdi over tid.
-
-### Utstyr, skuddteljar og pussing
-* **Utstyrsoversikt:** Administrer fleire våpen og ammunisjonstypar med automatisk oppteljing av skudd og økter per våpen, ammunisjon og kombinasjon.
-* **Vedlikehald / pussing:** Set pussintervall per våpen med automatisk nedteljing basert på registrerte skudd og eigen pusselogg.
-
-### Økter og skyttarperm
-* **Økt- og stevnelogg:** Støttar trening, cup og stevne med oppsett for mellom anna NJFF Jaktfeltcup, DFS Jegerklasse, DFS Baneskyting, DFS Feltskyting og fri trening med skiveinndeling og cup-sammendrag.
-* **Skyttarinfo og dokument:** Lagre skyttarinfo og bilete av våpenkort, medlemskort, kursbevis og jegeravgift lokalt med utløpsvarsel.
+Trykk på **DopeVault** øvst i appen for å opne denne sida.
 
 ---
 
-## Installasjon på mobil (PWA)
+## Kalkulator og ballistikk
 
-Appen blir publisert via **GitHub Pages** og kan installerast direkte på startskjermen utan adressefelt og faner:
+- **Ballistikkmotor** med G1- og G7-modellar, siktehøgd, innskytingsavstand, temperaturjustert utgangsfart (V0), lufttrykk eller høgd over havet, luftfukt, helling og spinndrift.
+- **Klikkverdiar:** 0,1 MIL, 0,05 MIL, 0,2 MIL, ¼ MOA, ⅛ MOA, ½ MOA og 1 MOA.
+- **Vindhjul:** drei hjulet til klokkeretninga vinden kjem frå (1–12), og vel vindfart i m/s.
+- **Feltmodus:** store tal, raske avstandsknappar (−10, −1, +1, +10) og skjermen held seg vaken.
+- **Kulebanegraf** (15–600 m) og **klikktabell** (25–600 m).
 
-1. Opne GitHub Pages-lenkja https://prelom12.github.io/DopeVault/ i **Chrome** (Android) eller **Safari** (iOS).
-2. **Android (Chrome):** Trykk på menyen (`⋮`) → **Installer app** eller **Legg til på startskjermen**.
-3. **iPhone (Safari):** Trykk på **Del**-ikonet → **Legg til på Hjem-skjerm**.
+## Kalibrering per kombinasjon (D.O.P.E.)
+
+- Kvar kombinasjon av **våpen + ammunisjon** har sin eigen kalibreringsprofil. Ei kalibrering påverkar aldri andre kombinasjonar, og oppgitte grunndata blir aldri overskrivne.
+- Logg kor mange klikk du faktisk trong, så tilpassar kalkulatoren V0, BC og vindfaktor. Du kan følgje utviklinga frå oppgitt til kalibrert verdi.
+
+## Utstyr, skuddteljar og pussing
+
+- Fleire våpen og ammunisjonstypar, med automatisk teljing av skudd og økter per våpen, ammunisjon og kombinasjon.
+- Pussintervall per våpen med nedteljing basert på registrerte skudd, og eigen pusselogg.
+
+## Økter
+
+- Trening, cup og stevne, med oppsett for NJFF Jaktfeltcup, NJFF Jaktfelt ute, DFS Jegerklasse, DFS Baneskyting, DFS Feltskyting og fri trening med skiveinndeling.
+- Cup-samandrag med dei beste rundane og tilleggsverdiar (skille, inner, innertiarar).
+
+## Kongsberg import
+
+Skyt du på elektroniske skiver frå Kongsberg Targets, kan treffa hentast automatisk frå live.kongsbergtargets.com.
+
+**1. Installer loggaren (éin gong)**
+
+1. Installer **Firefox** på nettbrettet eller mobilen.
+2. Legg til utvidinga **Violentmonkey** (eller Tampermonkey) i Firefox.
+3. Opne https://prelom12.github.io/DopeVault/dopevault-kt-loggar.user.js i Firefox, og trykk **Installer**. Seinare oppdateringar kjem automatisk.
+
+**2. På skytebana**
+
+1. Opne live.kongsbergtargets.com i Firefox, og gå til di eiga skive. Det grøne DopeVault-panelet nede til høgre viser at loggaren er aktiv.
+2. Trykk **Ny økt** i panelet før du startar, og vel deg sjølv i lista om du ikkje alt er valt.
+3. Skyt som vanleg. Kvar gong skiva blir nullstilt, blir serien lagra, og ein ny serie startar.
+4. Trykk **Last ned** (fil) eller **Kopier** (utklippstavle) når du er ferdig.
+
+**3. I DopeVault**
+
+1. Gå til **Økter**, og trykk **✦ Kongsberg import**.
+2. Vel fila, eller lim inn teksten.
+3. Vel seriar, våpen, ammunisjon, kategori, programtype og stad. Alle seriane kan bli éi økt, eller éi økt per serie.
+
+Importerte økter får eit **treffbilete** med middeltreffpunkt, gruppestorleik (største avstand senter–senter), snittradius, standardavvik og klikkforslag for å flytte treffpunktet til senter. På 15 m blir treffa teikna på ei DFS 15 m-skive i rett målestokk (tiar Ø 2 mm, 4,5 mm mellom ringane). Andre avstandar får eit mm-rutenett inntil skivegeometrien er lagt inn.
+
+Loggaren berre les det nettlesaren alt tek imot. Han endrar ingenting på Kongsberg-sida. Han byggjer på eit uoffisielt dataformat, så han kan slutte å virke om Kongsberg endrar sida si.
+
+## Skyttarinfo og dokument
+
+Lagre namn, SkytterID, skyttarlag og bilete av våpenkort, medlemskort, kursbevis og jegeravgift. Appen varslar når eit dokument nærmar seg utløpsdatoen.
 
 ---
 
-## Filstruktur i repositoryet
+## Installasjon (PWA)
+
+1. Opne https://prelom12.github.io/DopeVault/ i **Chrome** (Android) eller **Safari** (iOS/iPadOS).
+2. **Android:** meny (⋮) → **Installer app** eller **Legg til på startskjermen**.
+3. **iPhone og iPad:** **Del** → **Legg til på Hjem-skjerm**.
+
+Appen tilpassar seg skjermen: éi kolonne på mobil, og to kolonnar på nettbrett i landskap og PC.
+
+## Filer i repositoryet
 
 ```text
 .
-├── index.html             # Komplett applikasjon (HTML, CSS og JavaScript)
-├── manifest.json          # PWA-manifest for fullskjerm (standalone) og appikon
-├── sw.js                  # Service Worker for offline-støtte og hurtiglager
-├── icon-192.png           # Appikon 192×192 (valfritt, SVG-fallback finst i manifest)
-├── icon-512.png           # Appikon 512×512 (valfritt)
-├── icon-maskable-512.png  # Maskerbart appikon for Android (valfritt)
-├── apple-touch-icon.png   # Ikon for iOS-heimeskjerm (valfritt)
-└── README.md              # Denne dokumentasjonen
+├── index.html                   # Heile appen (HTML, CSS og JavaScript)
+├── manifest.json                # PWA-manifest
+├── sw.js                        # Service worker for offline-bruk
+├── dopevault-kt-loggar.user.js  # Userscript for Kongsberg import
+├── README.md                    # Denne sida (blir òg vist inne i appen)
+├── .nojekyll                    # Får GitHub Pages til å levere README.md urørt
+├── icon-192.png                 # Appikon (valfritt)
+├── icon-512.png                 # Appikon (valfritt)
+├── icon-maskable-512.png        # Maskerbart ikon for Android (valfritt)
+└── apple-touch-icon.png         # Ikon for iOS-heimeskjerm (valfritt)
 ```
+
+## Data og sikkerheitskopi
+
+- Tekstdata ligg i nettlesarens localStorage (`skuddlogg-v1`), og dokumentbilete i IndexedDB (`skuddlogg-img`).
+- Data følgjer **ikkje** med mellom einingar eller nettlesarar. Å tømme nettlesardata kan slette alt.
+- Ta jamleg sikkerheitskopi under **Kalkulator → Data og sikkerheitskopi**. **Last ned fil** tek med dokumentbileta.
+- Import av sikkerheitskopi erstattar alt, men dine noverande data blir lagra som reservekopi først. Kongsberg import legg berre til nye økter.
+- Sikkerheitskopiar frå eldre versjonar blir migrerte automatisk.
 
 ---
 
-## Datalagring og sikkerheitskopi
-
-* **100 % lokal lagring:** Alle våpen, ammunisjonstypar, kalibreringar og økter ligg lokalt i nettlesarens `localStorage` (`skuddlogg-v1`), medan dokumentbilete ligg i `IndexedDB` (`skuddlogg-img`).
-* **Ingen skyteneste:** Data blir aldri sendt til eksterne tenarar.
-* **Sikkerheitskopi:** Bruk **Data og sikkerheitskopi → Last ned fil** (inkluderer dokumentbilete) eller **Vis som tekst** inne i appen for å ta jamlege reservekopiar. Eldre sikkerheitskopiar frå `mk11` og `mk12c` blir automatisk migrerte ved oppstart eller import.
+DopeVault versjon 1.0 · dataformat 13
