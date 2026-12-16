@@ -1,9 +1,9 @@
-/* DopeVault service worker (versjon 1.0)
+/* DopeVault service worker (versjon 1.5)
    Strategi: nettverk først, med maks 2,5 s ventetid. Du får siste versjon frå GitHub
    når du har dekning. Offline, ved dårleg dekning eller ved feilsvar frå tenaren
    (t.d. 404/500) brukar appen den lagra kopien. Lagra kopi blir oppdatert i bakgrunnen.
    Brukardata ligg i nettlesaren (localStorage/IndexedDB) og blir ikkje rørt av denne fila. */
-const CACHE = "dopevault-1.0-v2";
+const CACHE = "dopevault-1.5-v1";
 const ASSETS = ["./", "./index.html", "./manifest.json", "./README.md", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {

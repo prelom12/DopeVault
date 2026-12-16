@@ -1,12 +1,18 @@
 # DopeVault
 
-**Versjon 1.0** – ballistikkalkulator, skuddlogg og skyttarperm for rifleskyttarar og jegerar.
+**Versjon 1.5** – ballistikkalkulator, skuddlogg og skyttarperm for rifleskyttarar og jegerar.
 
 DopeVault er ei sjølvstendig nettapp (PWA) som du installerer på mobil, nettbrett eller PC. Appen fungerer utan nett på skytebana, og alle data ligg lokalt på eininga di. Ingenting blir sendt til eksterne tenarar.
 
 Trykk på **DopeVault** øvst i appen for å opne denne sida.
 
 ---
+
+## Nytt i versjon 1.5
+
+- Nytt felt: **Nullpunkt** (klikk ned frå toppen av kikkertsiktet), lagra per våpen + ammunisjon og vist i feltmodus.
+- Meir kompakt feltmodus, og gullfarga knapp når modusen er på.
+- Nytt vindhjul, og raude sletteknappar.
 
 ## Kalkulator og ballistikk
 
@@ -23,6 +29,7 @@ Trykk på **DopeVault** øvst i appen for å opne denne sida.
 
 ## Utstyr, skuddteljar og pussing
 
+- **Nullpunkt:** noter på kortet «Aktiv kombinasjon» kor mange klikk det er frå toppen og ned til nullpunktet. Talet høyrer til våpen + ammunisjon og byter når du byter kombinasjon.
 - Fleire våpen og ammunisjonstypar, med automatisk teljing av skudd og økter per våpen, ammunisjon og kombinasjon.
 - Pussintervall per våpen med nedteljing basert på registrerte skudd, og eigen pusselogg.
 
@@ -99,4 +106,4 @@ Appen tilpassar seg skjermen: éi kolonne på mobil, og to kolonnar på nettbret
 
 ---
 
-DopeVault versjon 1.0 · dataformat 13
+DopeVault versjon 1.5 · dataformat 13
