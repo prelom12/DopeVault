@@ -3,8 +3,8 @@
    når du har dekning. Offline, ved dårleg dekning eller ved feilsvar frå tenaren
    (t.d. 404/500) brukar appen den lagra kopien. Lagra kopi blir oppdatert i bakgrunnen.
    Brukardata ligg i nettlesaren (localStorage/IndexedDB) og blir ikkje rørt av denne fila. */
-const CACHE = "dopevault-1.6-v1";
-const ASSETS = ["./", "./index.html", "./manifest.json", "./README.md", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
+const CACHE = "dopevault-1.6-v2";
+const ASSETS = ["./", "./index.html", "./manifest.json", "./README.md", "./jakttider.html", "./icon-192.png", "./icon-512.png", "./icon-maskable-512.png", "./apple-touch-icon.png"];
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();

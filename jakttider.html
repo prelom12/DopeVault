@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="nn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jakttider i Noreg</title>
+<style>
+:root{color-scheme:light dark;--bg:#f4f3ee;--k:#fff;--t:#1d241f;--d:#5d665f;--l:#d9dcd3;--g:#17703a;--gb:#e2f3e7;--r:#a3332a;--rb:#fbe7e4}
+@media(prefers-color-scheme:dark){:root{--bg:#131714;--k:#1d231f;--t:#e8ece8;--d:#a1aba3;--l:#333c35;--g:#7fd99b;--gb:#1c3625;--r:#ff9f94;--rb:#40201d}}
+body{margin:0 auto;max-width:860px;padding:16px;background:var(--bg);color:var(--t);font:15px/1.45 system-ui,sans-serif}
+h1{margin:0}h2{margin:24px 0 8px}small,.d{color:var(--d)}
+#ban{background:var(--rb);color:var(--r);padding:12px;border-radius:8px;font-weight:600}
+.f{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}input,select{font:inherit;padding:6px;background:var(--k);color:var(--t);border:1px solid var(--l);border-radius:6px}
+.c{background:var(--k);border:1px solid var(--l);border-left:5px solid var(--l);border-radius:8px;padding:10px 12px;margin:6px 0}
+.c.o{border-left-color:var(--g)}
+.p{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--l);padding-top:6px;margin-top:6px}
+.s{text-align:right;min-width:110px;font-weight:600;color:var(--d)}.o .s.j{color:var(--g)}
+</style></head><body>
+<p><a href="./" style="color:var(--g);font-weight:600;display:inline-block;padding:8px 0">← DopeVault</a></p>
+<h1>Jakttider i Noreg</h1>
+<p id="info"></p><div id="ban" hidden></div>
+<div class="f">
+<label>Dato <input type="date" id="dato"></label>
+<input id="sok" placeholder="Søk art eller område">
+<select id="gr"><option value="">Alle grupper</option></select>
+<select id="vp" aria-label="Kaliber og våpen"><option value="">Alle kaliber/våpen</option><option value="l">Salongrifle .22 LR</option><option value="r">Småviltrifle under 980 J (t.d. .17 HMR, .22 WMR)</option><option value="m">Rifle min. 980 J, under storviltkravet</option><option value="b">Storviltrifle min. 6,5 mm, 9 g, 2200 J</option><option value="h">Hagle med hagl</option><option value="s">Hagle med slugs</option></select>
+<label><input type="checkbox" id="open"> Berre ope</label>
+</div>
+<main id="ut"></main>
+<p><small>Område med «tidl.» følgjer fylkesgrensene før 2020. Grunneigar, kommune og fylkeskommune kan avgrense jakta, og du må ha jaktrett, betalt jegeravgift og eventuell kvote eller løyve. Lokale forskrifter er ikkje med (unntatt utvida hjorteviltjakt). Svalbard og Jan Mayen har eigne reglar (vågehval og grønlandssel er likevel med). Berre rifle og krutthagle er lov; ikkje pistol, revolver, militære halvautomatar eller helautomat. Hagle: maks to skot. Blyhagl er forbode i våtmark. Våpenkrava er frå utøvingsforskrifta §§ 15–17 (NJFF si lovsamling, august 2026) og reglane for selfangst; kystselkravet er frå 2024-utgåva. Kjelder, henta 30.12.2026: jakttidsforskrifta 2022–2028 (<a href="https://lovdata.no/forskrift/2022-01-21-128">Lovdata</a>), <a href="https://skuddet.no/jakttider">skuddet.no</a> (rovdyr og kystsel), viltressurslova § 13 og forskrifter om sel- og kvalfangst. Fila oppdaterer ikkje reglane sjølv.</small></p>
+<script>
+const H="Heile landet",N="Finnmark, Troms, Narvik, Evenes og Hamarøy nord for Tysfjorden",FH="Fri jakt på hav og fjord, svenskegrensa–Agder",TN="Troms og Nordland nord for Rana/Rødøy",K="I kommunar som har opna for jakt",HV="Eidfjord, Ulvik, Aurland, Lærdal, Årdal, Ullensvang, Hemsedal, Ål, Hol, Gol, Rollag, Nore og Uvdal, Sør- og Nord-Aurdal, Vestre Slidre, Vang, Vinje, Tinn og Bykle",Q="Berre der det er fastsett kvote";
+const D=[];
+// [fra, til, område, start-år-dato, slutt-år-dato]; datoar som MMDD
+function a(g,n,...p){D.push({g,n,p})}
+const std=(g,namn,f,t,o=H)=>namn.split(",").forEach(n=>a(g,n,[f,t,o]));
+let g="Storvilt";
+a(g,"Elg",[925,1223,K+" (unntatt Finnmark)"],[901,1223,"Kommunar i Finnmark"],[815,1223,HV,"2025-08-15","2028-01-31"]);
+a(g,"Hjort",[901,1223,K],[815,1223,HV,"2025-08-15","2028-01-31"],[101,131,HV,"2026-01-01","2028-01-31"]);
+a(g,"Rådyr",[925,1223,K],[810,1223,"Berre vaksen bukk, same kommunar"]);
+a(g,"Villrein",[820,930,"Alle villreinområde (nemnda kan utvide i oktober)"]);
+std(g,"Dåhjort,Muflon",925,1223);
+std(g,"Villsvin",401,331,H+". Purke med diande ungar er freda");
+g="Rovdyr (kvote)";
+a(g,"Gaupe",[201,331,Q]);
+a(g,"Jerv",[820,215,Q+" (lisensfelling)"]);
+a(g,"Brunbjørn",[821,1015,Q+" (lisensfelling)"]);
+a(g,"Ulv",[101,215,"Innanfor ulvesona, med kvote"],[1201,531,"Utanfor ulvesona, med kvote"]);
+g="Småvilt, pattedyr";
+const hn=[[910,229,"Heile landet utanom området under"],[910,315,N]];
+a(g,"Hare",...hn);
+std(g,"Sørhare,Vill kanin",910,229);
+std(g,"Bever",1001,430,K+" (kan utvidast 15 dagar)");
+std(g,"Ekorn,Mår",1101,315);
+std(g,"Røyskatt",821,315);std(g,"Grevling",821,131);std(g,"Raudrev",715,415);
+std(g,"Bisam,Mink,Mårhund,Vaskebjørn",401,331);
+g="Hønsefugl og vadarar";
+a(g,"Lirype",...hn);a(g,"Fjellrype",...hn);
+std(g,"Orrfugl,Storfugl,Jerpe",910,1223);std(g,"Fasan",1001,1223);
+std(g,"Rugde",910,1223);std(g,"Enkeltbekkasin",821,1031);
+g="Ender og skarv";
+["Stokkand","Krikkand","Brunnakke"].forEach(n=>a(g,n,[821,1223,H],[910,1223,FH]));
+std(g,"Toppand,Kvinand,Siland,Laksand",910,1223);
+std(g,"Knoppand,Mandarinand,Stivhaleand",821,1223);
+std(g,"Svartand",910,1223,"Berre tidl. Østfold");
+std(g,"Ærfugl (hannfugl)",1001,1130,"Vestfold, Telemark, tidl. Østfold, Buskerud og Aust-Agder. Maks 5 per døgn, 25 per år");
+a(g,"Storskarv",[910,1109,"Ungfugl med kvit buk i saltvatn: tidl. Viken, Oslo, Vestfold, Telemark, Agder"],[1001,1130,"Ungfugl med kvit buk i saltvatn: Rogaland til Finnmark"],[810,1223,"Ferskvatn: tidl. Viken, Innlandet, Vestfold, Telemark, Agder, Rogaland, Vestland"]);
+std(g,"Toppskarv",1001,1130,"Finnmark, Troms, Nordland og Trøndelag nord for Trondheimsfjorden");
+g="Gjæser";
+a(g,"Grågås",[810,1223,"Heile landet med unntaka under"],[815,1223,TN],[821,1223,"Finnmark: berre ytre fjordstrøk og kyst"],[910,1223,FH]);
+a(g,"Kortnebbgås",[810,1223,"Heile landet med unntaka under (freda i Finnmark)"],[821,1223,TN],[910,1223,FH]);
+["Kanadagås","Stripegås"].forEach(n=>a(g,n,[810,1223,H],[910,1223,FH]));
+g="Duer, kråkefugl og trast";
+std(g,"Ringdue",821,1223,"Heile landet unntatt Troms og Finnmark");
+std(g,"Kråke",715,331);
+a(g,"Ramn",[810,229,"Heile landet utanom Troms og Finnmark"],[810,315,"Troms og Finnmark"]);
+std(g,"Skjor",810,229);std(g,"Nøtteskrike",810,229,"Unntatt Troms, Finnmark og Nordland");
+std(g,"Gråtrast",810,1223);
+g="Sjøpattedyr";
+a(g,"Steinkobbe",[102,430,"Norskekysten, med løyve og kvote"],[801,930,"Norskekysten, med løyve og kvote"]);
+a(g,"Havert",[201,930,"Sør for Stad, med løyve"],[102,915,"Nord for Stad, med løyve"]);
+a(g,"Vågehval",[401,930,"Konsesjonsfartøy. Ingen fast sluttdato (30.9 er rettleiande); stoppar når Fiskeridirektoratet bestemmer"]);
+a(g,"Grønlandssel",[401,630,"Vesterisen, fartøy med løyve. Avvande ungar frå 10.4"]);
+
+const KR=[
+["Elg,Hjort,Dåhjort,Villrein,Muflon,Brunbjørn,Ulv","b","Berre rifle: min. 6,5 mm (.264), kule min. 9 g (blyfri 7,8 g), E100 min. 2200 J, ekspanderande"],
+["Villsvin","bs","Rifle: min. 6,5 mm, 9 g (blyfri 7,8 g), E100 2200 J, ekspanderande. Hagle: berre slugs"],
+["Rådyr","mbhs","Rifle: ekspanderande, E100 min. 980 J (ingen minste kaliber). Hagle/slugs er lov, men ikkje i den tidlege bukkejakta (berre rifle)"],
+["Bever,Gaupe,Jerv","mbh","Rifle: ekspanderande, E100 min. 980 J (ingen minste kaliber). Hagle er lov"],
+["Hare,Sørhare,Raudrev,Grevling,Mårhund,Vaskebjørn","rmbh","Ikkje .22 LR. Elles ikkje fastsett minste kaliber for rifle; hagle er lov"],
+["Storfugl,Grågås,Kanadagås","rmbh","Hagle eller rifle. .22 LR er ikkje teke med: lov berre på vilt opp til hares storleik, og her er det tvil"],
+["Steinkobbe,Havert","b","Rifle, ekspanderande: E100 min. 2700 J med 9 g kule, 2200 J med 10 g eller tyngre"],
+["Grønlandssel","b","Rifle, ekspanderande. Vaksen: 2700 J (9 g) / 2200 J (10 g). Unge: 981 J. Skyteprøve med same våpen"],
+["Vågehval","","Fangst med granatharpun av godkjende skyttarar, ikkje vanleg jaktvåpen"]];
+const krav=n=>KR.find(k=>k[0].split(",").includes(n))||["","lrmbh","Inga minste kaliber fastsett. .22 LR er lov; hagle er lov"];
+const $=id=>document.getElementById(id),md=d=>(d.getMonth()+1)*100+d.getDate(),iso=d=>new Date(d-d.getTimezoneOffset()*6e4).toISOString().slice(0,10),pl=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n),kort=d=>d.toLocaleDateString("nn-NO",{day:"numeric",month:"short",year:"numeric"});
+function paske(y){const a=y%19,b=y/100|0,c=y%100,h=(19*a+b-(b/4|0)-((b-((b+8)/25|0)+1)/3|0)+15)%30,l=(32+2*(b%4)+2*(c/4|0)-h-c%4)%7,m=(a+11*h+22*l)/451|0,n=h+l-7*m+114;return new Date(y,(n/31|0)-1,n%31+1)}
+function fred(d){if(md(d)>=1224)return"Julefred (24.–31. desember)";const s=paske(d.getFullYear());return[-2,-1,0].some(i=>iso(pl(s,i))==iso(d))?"Påskefred (langfredag–1. påskedag)":""}
+function ope(p,d,sjo){const[f,t,,fr,ti]=p,m=md(d),x=iso(d);if(!sjo&&fred(d))return false;if(fr&&(x<fr||x>ti))return false;return f<=t?m>=f&&m<=t:m>=f||m<=t}
+function status(p,d,sjo){const no=ope(p,d,sjo);for(let i=1;i<=400;i++){if(ope(p,pl(d,i),sjo)!=no)return no?["Ope","til "+kort(pl(d,i-1))]:["Stengt","opnar "+kort(pl(d,i))]}return no?["Ope",""]:["Stengt",""]}
+function teikn(){
+const d=new Date($("dato").value+"T12:00");if(isNaN(d))return;
+const q=$("sok").value.toLowerCase(),vg=$("gr").value,vp=$("vp").value;let tal=0,html="",sist="";
+for(const x of D){const sjo=x.g=="Sjøpattedyr",o=x.p.some(p=>ope(p,d,sjo));if(o)tal++;
+const k=krav(x.n);
+if(vp&&!k[1].includes(vp)||vg&&x.g!=vg||$("open").checked&&!o||q&&!(x.n+x.p.map(p=>p[2]).join()).toLowerCase().includes(q))continue;
+if(x.g!=sist)html+=`<h2>${sist=x.g}</h2>`;
+html+=`<div class="c ${o?"o":""}"><b>${x.n}</b><br><small>Våpenkrav: ${k[2]}</small>`+x.p.filter(p=>!p[4]||iso(d)<=p[4]).map(p=>{const s=status(p,d,sjo),f=v=>(v%100)+"."+(v/100|0)+".";return`<div class="p"><div>${p[2]}<br><small>${f(p[0])}–${p[1]==229?"28./29.2.":f(p[1])}</small></div><div class="s ${ope(p,d,sjo)?"j":""}">${s[0]}<br><small>${s[1]}</small></div></div>`}).join("")+"</div>"}
+$("ut").innerHTML=html||"<p>Ingen treff.</p>";
+$("info").textContent=`${kort(d)}: ${tal} av ${D.length} artar har open jakt eller fangst minst ein stad.`;
+const b=fred(d),gamal=iso(d)>"2028-03-31";$("ban").hidden=!b&&!gamal;
+$("ban").textContent=gamal?"Jakttidsforskrifta gjekk ut 31.3.2028. Denne fila er utdatert.":b+": all jakt og fangst på land er forboden."}
+[...new Set(D.map(x=>x.g))].forEach(v=>$("gr").add(new Option(v)));
+let idag=iso(new Date());$("dato").value=idag;
+["sok","vp","gr","open","dato"].forEach(i=>$(i).oninput=teikn);
+setInterval(()=>{const n=iso(new Date());if(n!=idag){if($("dato").value==idag)$("dato").value=n;idag=n;teikn()}},60000);
+teikn();
+</script></body></html>

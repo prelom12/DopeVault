@@ -90,6 +90,9 @@ button{border-radius:6px}
 #v-ses .cols{display:flex;flex-direction:column}#v-ses .cols>div:last-child{order:-1}
 #v-ses .cols .card{margin-bottom:8px}
 .idc{display:flex;gap:14px;align-items:center}.idc b{font-size:1.3rem}
+.idc{cursor:pointer}.idc>*{pointer-events:none}.idc>div{flex:1}.idc .chv{color:var(--ac);font-style:normal;font-size:1.6rem}.idc[aria-expanded="true"]{border-color:var(--ac)}
+.idc:focus-visible,.lnk:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+a.lnk{display:block;position:relative;padding:10px 12px;min-height:56px;color:var(--ink);text-decoration:none}a.lnk:after{content:"›";position:absolute;right:10px;top:10px;color:var(--ac)}a.lnk small{display:block;color:var(--mu)}
 .warn{border-color:var(--wn)}
 @media (min-width:760px),(orientation:landscape) and (min-width:560px){
  main{max-width:1180px}#kg,.two{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -120,7 +123,7 @@ body.fm #c-u,body.fm #dpd,body.fm #tb,body.fm #bkb{display:none}
 <div class="r2" style="margin-top:10px"><button onclick="fill()">Bruk predikert</button><button class="p" onclick="logCal()">Logg treff</button></div><div id="kl" style="margin-top:10px"></div><details id="evd" ontoggle="evoR()" style="margin-top:8px"><summary>Utvikling: oppgitt → kalibrert</summary><div id="evo"></div></details></div>
 <details class="pn nf" id="dpd" open><summary>D.O.P.E. – kalibreringar per kombinasjon</summary><div class="mu" style="margin:6px 0">Kalibreringar frå «Logg treff», gruppert etter våpen + ammunisjon. Trykk × for å fjerne ei som er feil.</div><div id="dpc"></div></details>
 <details class="pn" id="tb" ontoggle="upd()"><summary>Klikktabell 25–600 m</summary><div id="tbc"></div></details>
-<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Data ligg lokalt i nettlesaren/appen på denne eininga. Filen tek med dokumentbileta. Eldre mk11/mk12c-kopiar kan importerast og blir migrerte automatisk. Import erstattar alt, men dine noverande data blir lagra som reservekopi først.</div><div class="r2"><button onclick="expFile()">Last ned fil</button><button onclick="$('impf').click()">Importer fil</button></div><input id="impf" type="file" accept=".json,application/json" hidden onchange="impFile(this)"><textarea id="tx" rows="4" style="margin-top:8px" placeholder="Tekst-eksport / innliming"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis som tekst</button><button class="p" onclick="im()">Importer tekst</button></div><div class="mu" style="margin-top:8px">DopeVault versjon 1.5 · dataformat 13</div></details>
+<details class="pn nf"><summary>Data og sikkerheitskopi</summary><div class="mu" style="margin:6px 0">Data ligg lokalt i nettlesaren/appen på denne eininga. Filen tek med dokumentbileta. Eldre mk11/mk12c-kopiar kan importerast og blir migrerte automatisk. Import erstattar alt, men dine noverande data blir lagra som reservekopi først.</div><div class="r2"><button onclick="expFile()">Last ned fil</button><button onclick="$('impf').click()">Importer fil</button></div><input id="impf" type="file" accept=".json,application/json" hidden onchange="impFile(this)"><textarea id="tx" rows="4" style="margin-top:8px" placeholder="Tekst-eksport / innliming"></textarea><div class="r2" style="margin-top:8px"><button onclick="ex()">Vis som tekst</button><button class="p" onclick="im()">Importer tekst</button></div><div class="mu" style="margin-top:8px">DopeVault versjon 1.6 · dataformat 13</div></details>
 </div></div></div><div id="v-ses" hidden></div><div id="v-me" hidden></div></main><div class="sh" id="sh"></div><div id="ts"></div>
 <script>
 /* =====================================================================
@@ -698,7 +701,7 @@ function draw(){
  const sub=(c,s)=>c.querySelector("summary small").textContent=s;
  sub(cv,CX.w+" m/s frå kl. "+CX.c);sub(cf,CX.T+" °C, "+CX.phi+"°");sub(cu,"Våpen, ammo, puss");sub(ck,"Logg treff");sub($("dpd"),"Kalibreringar");sub($("tb"),"25–600 m")}
 const u0=upd;upd=function(){u0.apply(this,arguments);draw()};
-let PV=null;const wide=matchMedia("(min-width:760px)");
+let PV=null,MEO=false;const wide=matchMedia("(min-width:760px)");
 const s0=ses;ses=function(){s0();const v=$("v-ses");
  if(SC){const p=v.querySelector(".cols .pn"),s=gs(SC);if(!p)return;
   const lab=[...p.querySelectorAll("label")],key=l=>((l.innerHTML.match(/sf\((?:'|&#39;)(\w+)/)||[])[1]);
@@ -718,9 +721,13 @@ const s0=ses;ses=function(){s0();const v=$("v-ses");
  items.forEach(e=>{const i=id(e);if(i==PV)e.classList.add("pv");e.onclick=()=>{if(PV==i){SC=i;EI=null}else PV=i;ses()}});
  const s=gs(PV);if(s){b.innerHTML=`<div class="pn"><h2>${esc(s.date)}</h2><div class="hud"><div class="t"><i>Sum</i><b>${ftot(s)}</b><small>${s.shots.length} skot</small></div></div><button class="p" style="width:100%">Opne økta ›</button></div>`+(ktView(s)||"");b.querySelector("button.p").onclick=()=>{SC=s.id;EI=null;ses()}}};
 const m0=me;me=function(){m0();const v=$("v-me"),p=[...v.querySelectorAll(":scope>.pn")];if(p.length<2)return;
- const idc=el('<div class="pn idc"></div>'),fill=()=>idc.innerHTML=`<svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#38e8ff" stroke-width="2"><circle cx="40" cy="40" r="36" stroke-dasharray="3 6"/><circle cx="40" cy="31" r="11"/><path d="M20 62Q22 46 40 46T60 62"/></g></svg><div><b>${esc(S.me.name||"Skyttar")}</b><div class="mu">${esc(S.me.id||"SkytterID")}</div><div class="mu">${esc(S.me.lag||"Skyttarlag")}</div></div>`;fill();
- const two=el('<div class="two"><div></div><div></div></div>'),[a,b]=two.children,c1=card("Rediger skyttarinfo",[p[0]]),c2=card("Legg til dokument",[p[1]]),g=el('<div class="cards" style="grid-template-columns:1fr"></div>');
- c1.addEventListener("change",fill);g.append(c1,c2);a.append(idc,g);
+ const idc=el('<div class="pn idc"></div>'),fill=()=>idc.innerHTML=`<svg width="72" height="72" viewBox="0 0 80 80" aria-hidden="true"><g fill="none" stroke="#38e8ff" stroke-width="2"><circle cx="40" cy="40" r="36" stroke-dasharray="3 6"/><circle cx="40" cy="31" r="11"/><path d="M20 62Q22 46 40 46T60 62"/></g></svg><div><b>${esc(S.me.name||"Skyttar")}</b><div class="mu">${esc(S.me.id||"SkytterID")}</div><div class="mu">${esc(S.me.lag||"Skyttarlag")}</div></div><i class="chv" aria-hidden="true">${MEO?"⌄":"›"}</i>`;fill();
+ const two=el('<div class="two"><div></div><div></div></div>'),[a,b]=two.children,c2=card("Legg til dokument",[p[1]]),g=el('<div class="cards" style="grid-template-columns:1fr"></div>');
+ const ed=p[0],tgl=()=>{MEO=!MEO;show()},show=()=>{ed.hidden=!MEO;idc.setAttribute("aria-expanded",MEO);fill()};
+ idc.setAttribute("role","button");idc.tabIndex=0;idc.title="Rediger skyttarinfo";idc.onclick=tgl;
+ idc.onkeydown=e=>{if(e.key=="Enter"||e.key==" "){e.preventDefault();tgl()}};
+ ed.addEventListener("change",fill);show();
+ g.append(el('<a class="card lnk" href="./jakttider.html">Jakttider<small>Kva er lov å jakte no</small></a>'),c2);a.append(idc,ed,g);
  p.slice(2).forEach((n,i)=>{const d=S.docs[i];if(d&&d.exp&&(new Date(d.exp)-new Date())/864e5<60)n.classList.add("warn");b.append(n)});
  v.prepend(two)};
 wide.addEventListener("change",()=>{if(!$("v-ses").hidden)ses()});

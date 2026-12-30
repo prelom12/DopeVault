@@ -14,6 +14,8 @@ Trykk på **DopeVault** øvst i appen for å opne denne sida.
 - **Kort** som du opnar ved å trykke: Vind, Forhold, Utstyr, Kalibrering, D.O.P.E. og Klikktabell. Opne økter og skyttarsida er òg delte inn i kort.
 - **Backup** har fått eigen knapp øvst, og Kalkulator, Økter og Skyttar ligg nedst på skjermen.
 - **Breie skjermar:** to kolonnar, og førehandsvising av økter (trykk ein gong til for å opne).
+- **Jakttider:** ny knapp på Skyttar-sida som viser kva som er lov å jakte på i dag.
+- **Skyttarinfo** redigerer du ved å trykke på skyttarkortet.
 - Cup-diagram i øktlista, og gul ramme på dokument som har gått ut eller går ut om under 60 dagar.
 
 ## Nytt i versjon 1.5
@@ -76,7 +78,17 @@ Loggaren berre les det nettlesaren alt tek imot. Han endrar ingenting på Kongsb
 
 ## Skyttarinfo og dokument
 
+Trykk på skyttarkortet øvst for å endre namn, SkytterID og skyttarlag, og trykk ein gong til for å lukke.
+
 Lagre namn, SkytterID, skyttarlag og bilete av våpenkort, medlemskort, kursbevis og jegeravgift. Appen varslar når eit dokument nærmar seg utløpsdatoen.
+
+## Jakttider
+
+Trykk **Jakttider** på Skyttar-sida. Oversikta viser jakt- og fangsttider for storvilt, rovdyr, småvilt, fugl og sjøpattedyr, og reknar ut frå dagens dato kva som er ope og når det opnar. Julefred og påskefred er med.
+
+- Søk på art eller område, filtrer på gruppe og kaliber/våpen, eller vel ein annan dato.
+- Kvar art viser våpenkravet.
+- Reglane ligg fast i `jakttider.html` (henta 30.12.2026) og oppdaterer seg ikkje sjølve. Lokale forskrifter, kvotar og stopp i jakta må du sjekke før du går ut.
 
 ---
 
@@ -93,6 +105,7 @@ Appen tilpassar seg skjermen i både ståande og liggjande format: éi kolonne p
 ```text
 .
 ├── index.html                   # Heile appen (HTML, CSS og JavaScript)
+├── jakttider.html               # Jakttider, opna frå Skyttar-sida
 ├── manifest.json                # PWA-manifest
 ├── sw.js                        # Service worker for offline-bruk
 ├── dopevault-kt-loggar.user.js  # Userscript for Kongsberg import
